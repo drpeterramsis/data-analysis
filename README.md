@@ -18,10 +18,15 @@ The Tableau guide is not a fully translated English textbook: the original detai
 
 ## Update History
 
-### v1.0.001 (2026-12-02)
+### v1.0.002 (2026-12-02)
 - **Added Python Interactive Guide (`python/index.html`)**: Integrated the Python Data Analysis Interactive Step-by-Step Guide (13 modules covering Anaconda/Jupyter, Python basics, conditionals, data structures, Pandas Series/DataFrame, Get Data & Inspection, Filtering, Cleaning, Dates, GroupBy & Pivot Tables, `pd.merge`, Charts & Combo Charts, and the End-to-End Pipeline) with live variable synchronization, one-click code copy (with iframe fallback), interactive sandboxes, and hub navigation links (`Home` & `Tableau`).
-- **Updated Landing Hub (`index.html`)**: Added the **Python** guide card alongside **Tableau** (while preserving the existing layout, bilingual AR/EN toggle, font-size controls, and Coming Soon placeholder), added quick top-bar tool links, and added the version badge (`v1.0.001`) in the footer.
-- **Preserved Tableau Guide (`tableau/index.html`)**: Kept all existing structure, lessons, and formatting unchanged, and added `v1.0.001` to the footer.
+- **Updated Landing Hub (`index.html`)**: Added the **Python** guide card alongside **Tableau** (while preserving the existing layout, bilingual AR/EN toggle, font-size controls, and Coming Soon placeholder), added quick top-bar tool links, and added the version badge (`v1.0.002`) in the footer.
+- **Preserved Tableau Guide (`tableau/index.html`)**: Kept all existing structure, lessons, and formatting unchanged, and added `v1.0.002` to the footer.
 - **Server & Documentation**: Added descriptive comments across `index.html`, `python/index.html`, and `server.js` for future maintenance.
 
-**Current Version:** `1.0.001`
+**Current Version:** `1.0.002`
+
+### v1.0.002 (2026-12-02)
+- **Unified Theme System:** Added a shared light/dark theme controller and stylesheet across the Landing Hub, Python guide, and Tableau guide. Theme preference is synchronized and persisted across pages; system preference is used until the user selects a theme.
+- **Python File Type Sync:** Fixed Excel/CSV selection so changing format updates the file extension and generated `pd.read_excel` / `pd.read_csv` examples. Editing a recognized extension updates the selector.
+- **UI Controls:** Added accessible theme toggles to all three pages.
