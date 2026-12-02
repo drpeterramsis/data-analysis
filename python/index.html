@@ -9,24 +9,8 @@
   /* =========================================================
      Python Interactive Study Guide Theme Variables
      ========================================================= */
-  :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #273549;
-    --border: #334155;
-    --primary: #38bdf8;
-    --primary-dark: #0284c7;
-    --accent: #10b981;
-    --accent-soft: rgba(16, 185, 129, 0.14);
-    --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.15);
-    --danger: #f43f5e;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --code-bg: #0b1120;
-    --var-highlight: #fde047;
-    --var-bg: rgba(253, 224, 71, 0.16);
-  }
+  :root {--bg:#f4f7fb;--surface:#fff;--surface-2:#eaf1f9;--border:#d8e2ee;--primary:#245db3;--primary-dark:#1e4c91;--accent:#0f766e;--accent-soft:rgba(15,118,110,.12);--warn:#b45309;--warn-soft:rgba(180,83,9,.12);--danger:#e11d48;--text:#172b4d;--text-muted:#64748b;--code-bg:#17243a;--var-highlight:#fde68a;--var-bg:rgba(253,230,138,.16)}
+  html[data-theme="dark"]{--bg:#0f172a;--surface:#1e293b;--surface-2:#273549;--border:#334155;--primary:#38bdf8;--primary-dark:#0284c7;--accent:#10b981;--accent-soft:rgba(16,185,129,.14);--warn:#f59e0b;--warn-soft:rgba(245,158,11,.15);--danger:#f43f5e;--text:#f1f5f9;--text-muted:#94a3b8;--code-bg:#0b1120;--var-highlight:#fde047;--var-bg:rgba(253,224,71,.16)}
 
   * { box-sizing: border-box; }
   body {
@@ -528,6 +512,8 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 </style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js" defer></script>
 </head>
 <body>
 
@@ -545,6 +531,7 @@
       <span class="brand-badge">من البداية للاحتراف</span>
     </div>
     <div class="inputs-group">
+      <button class="theme-toggle" type="button" data-theme-toggle>☾ Dark</button>
       <div class="field-box" title="اكتب اسم الملف أو المسار هنا وسيتم تحديثه تلقائياً في كل أكواد القراءة">
         <label for="filePathInput">📂 مسار/اسم الملف (File Path):</label>
         <input type="text" id="filePathInput" value="C:\Data\Sales_2026.xlsx" style="width: 210px;">
@@ -1490,7 +1477,7 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
       <div class="hub-nav-links">
         <a class="hub-nav-btn" href="../">🏠 الرئيسية</a>
         <a class="hub-nav-btn" href="../tableau/">📊 دليل Tableau</a>
-        <span class="version-pill">v1.0.001</span>
+        <span class="version-pill">v1.0.002</span>
       </div>
     </footer>
 
@@ -1526,28 +1513,36 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
   const fileTypeSelect = document.getElementById('fileTypeSelect');
   const dfVarInput = document.getElementById('dfVarInput');
 
+  const DEFAULT_FILE_PATH = 'C:\\Data\\Sales_2026.xlsx';
+
+  function syncPathFromType() {
+    let pathVal = filePathInput.value.trim() || DEFAULT_FILE_PATH;
+    const extension = fileTypeSelect.value === 'csv' ? '.csv' : '.xlsx';
+    if (/\.(csv|xlsx|xls)$/i.test(pathVal)) pathVal = pathVal.replace(/\.(csv|xlsx|xls)$/i, extension);
+    else pathVal += extension;
+    filePathInput.value = pathVal;
+  }
+
+  function syncTypeFromPath() {
+    const pathVal = filePathInput.value.trim().toLowerCase();
+    if (pathVal.endsWith('.csv')) fileTypeSelect.value = 'csv';
+    else if (pathVal.endsWith('.xlsx') || pathVal.endsWith('.xls')) fileTypeSelect.value = 'excel';
+  }
+
   function syncVariables() {
-    let pathVal = filePathInput.value.trim() || 'C:\\Data\\Sales_2026.xlsx';
+    const pathVal = filePathInput.value.trim() || DEFAULT_FILE_PATH;
     let varVal = dfVarInput.value.trim().replace(/[^a-zA-Z0-9_]/g, '') || 'data';
     if (/^[0-9]/.test(varVal)) varVal = 'df_' + varVal;
-
-    // Auto-detect CSV vs Excel based on file extension
-    if (pathVal.toLowerCase().endsWith('.csv') && fileTypeSelect.value !== 'csv') {
-      fileTypeSelect.value = 'csv';
-    } else if ((pathVal.toLowerCase().endsWith('.xlsx') || pathVal.toLowerCase().endsWith('.xls')) && fileTypeSelect.value !== 'excel') {
-      fileTypeSelect.value = 'excel';
-    }
-
     const readFunc = fileTypeSelect.value === 'csv' ? 'pd.read_csv' : 'pd.read_excel';
-
     document.querySelectorAll('[data-var="path"]').forEach(el => el.textContent = pathVal);
     document.querySelectorAll('[data-var="df"]').forEach(el => el.textContent = varVal);
     document.querySelectorAll('[data-var="readfunc"]').forEach(el => el.textContent = readFunc);
   }
 
-  filePathInput.addEventListener('input', syncVariables);
-  fileTypeSelect.addEventListener('change', syncVariables);
+  filePathInput.addEventListener('input', () => { syncTypeFromPath(); syncVariables(); });
+  fileTypeSelect.addEventListener('change', () => { syncPathFromType(); syncVariables(); });
   dfVarInput.addEventListener('input', syncVariables);
+  syncVariables();
 
   // =========================================================
   // Copy Code Helper (with fallback for restricted iframes)
