@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Python Data Analysis — Interactive Step-by-Step Guide | Dr. Peter Ramsis">
+<title>Python Data Analysis — Interactive Step-by-Step Guide | Dr. Peter Ramsis</title>
+<style>
+  /* =========================================================
+     Python Interactive Study Guide Theme Variables
+     ========================================================= */
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.15);
+    --danger: #f43f5e;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --code-bg: #0b1120;
+    --var-highlight: #fde047;
+    --var-bg: rgba(253, 224, 71, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* =========================================================
+     Top Control Bar (Sticky) + Hub Navigation Links
+     ========================================================= */
+  .live-controls {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--primary-dark);
+    padding: 12px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .controls-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  .brand-badge {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+  /* Hub navigation links inside top sticky bar */
+  .hub-nav-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hub-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: 0.15s;
+  }
+  .hub-nav-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-2);
+  }
+  .inputs-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .field-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .field-box label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .field-box input, .field-box select {
+    background: var(--code-bg);
+    border: 1px solid var(--primary-dark);
+    color: var(--var-highlight);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    direction: ltr;
+  }
+  .field-box input:focus {
+    outline: none;
+    border-color: var(--var-highlight);
+  }
+
+  /* =========================================================
+     Page Layout (Sidebar + Main Content)
+     ========================================================= */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 22px;
+    padding: 22px 18px 60px;
+  }
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 86px;
+    align-self: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .sidebar h3 {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .search-box {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    color: var(--text);
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+  }
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 68vh;
+    overflow-y: auto;
+  }
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    padding: 6px 9px;
+    border-radius: 7px;
+    transition: 0.15s;
+  }
+  .nav-list a:hover, .nav-list a.active {
+    background: var(--surface-2);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .step-num {
+    background: var(--surface-2);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Main Content Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--primary-dark);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    color: #fff;
+  }
+  .hero p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .author-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* Module Cards */
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    scroll-margin-top: 90px;
+  }
+  .module-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .module-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stage-pill {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--primary);
+    border: 1px solid var(--primary-dark);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  /* Command Cards */
+  .cmd-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+  .cmd-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cmd-name {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+  }
+  .cmd-purpose {
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .cmd-desc {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    margin: 0 0 10px;
+  }
+
+  /* Code Box */
+  .code-wrapper {
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px 14px;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", "Fira Code", "Courier New", monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    margin-bottom: 10px;
+  }
+  .code-wrapper pre {
+    margin: 0;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .dyn-var {
+    background: var(--var-bg);
+    color: var(--var-highlight);
+    padding: 1px 4px;
+    border-radius: 4px;
+    border-bottom: 1px dashed var(--var-highlight);
+    font-weight: 700;
+  }
+  .code-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.15s;
+  }
+  .btn-copy {
+    background: var(--primary-dark);
+    color: #fff;
+  }
+  .btn-copy:hover { background: var(--primary); color: #0f172a; }
+  .btn-try {
+    background: var(--accent);
+    color: #064e3b;
+  }
+  .btn-try:hover { filter: brightness(1.1); }
+
+  /* Golden Tips / Warnings */
+  .note-box {
+    background: var(--warn-soft);
+    border-right: 4px solid var(--warn);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #fef3c7;
+    margin-top: 8px;
+  }
+  .note-box strong { color: var(--warn); }
+
+  /* Interactive Sandbox Drawer / Inline Lab */
+  .sandbox-panel {
+    background: #0b1120;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+  .sandbox-panel.open { display: block; }
+  .sandbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .sandbox-editor {
+    width: 100%;
+    min-height: 74px;
+    background: #111827;
+    color: #38bdf8;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: "Consolas", monospace;
+    font-size: 0.88rem;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .sandbox-output {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 10px;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", monospace;
+    font-size: 0.82rem;
+    color: #a7f3d0;
+    overflow-x: auto;
+  }
+
+  /* Tables inside output & guide */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 0.82rem;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid #334155;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.mini-table th {
+    background: #1e293b;
+    color: var(--primary);
+  }
+  table.mini-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+  /* Full Workflow Master Pipeline */
+  .pipeline-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.12));
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .chart-canvas {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: 0.8rem;
+  }
+  .bar-label { width: 85px; color: #cbd5e1; font-weight: 700; }
+  .bar-track { flex: 1; background: #1e293b; height: 18px; border-radius: 4px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.4s; }
+  .bar-val { width: 70px; text-align: right; color: #fde047; font-weight: 700; }
+
+  /* Guide Footer (with version badge) */
+  .guide-footer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .guide-footer strong { color: var(--text); }
+  .version-pill {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--primary);
+    border: 1px solid var(--primary-dark);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-family: "Consolas", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--accent);
+    color: #022c22;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.25s;
+    pointer-events: none;
+    z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     STICKY INTERACTIVE CONTROLS + HUB NAVIGATION
+     ========================================================= -->
+<div class="live-controls">
+  <div class="controls-inner">
+    <div class="brand-title">
+      <div class="hub-nav-links">
+        <a class="hub-nav-btn" href="../" title="العودة للرئيسية">🏠 الرئيسية</a>
+        <a class="hub-nav-btn" href="../tableau/" title="الانتقال لدليل Tableau">📊 Tableau</a>
+      </div>
+      <span>🐍 Python Data Analysis Interactive Guide</span>
+      <span class="brand-badge">من البداية للاحتراف</span>
+    </div>
+    <div class="inputs-group">
+      <div class="field-box" title="اكتب اسم الملف أو المسار هنا وسيتم تحديثه تلقائياً في كل أكواد القراءة">
+        <label for="filePathInput">📂 مسار/اسم الملف (File Path):</label>
+        <input type="text" id="filePathInput" value="C:\Data\Sales_2026.xlsx" style="width: 210px;">
+      </div>
+      <div class="field-box" title="نوع الملف (Excel أو CSV)">
+        <label for="fileTypeSelect">📄 النوع:</label>
+        <select id="fileTypeSelect">
+          <option value="excel">Excel (.xlsx)</option>
+          <option value="csv">CSV (.csv)</option>
+        </select>
+      </div>
+      <div class="field-box" title="اسم المتغير الخاص بالجدول (DataFrame Variable) - يسمع في كل المعادلات!">
+        <label for="dfVarInput">🏷️ اسم الجدول (Variable):</label>
+        <input type="text" id="dfVarInput" value="data" style="width: 85px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- =========================================================
+       SIDEBAR NAVIGATION (13 Curriculum Modules)
+       ========================================================= -->
+  <aside class="sidebar">
+    <h3>🗺️ خريطة المنهج بالترتيب</h3>
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث عن أمر (مثل: groupby, merge, fillna)...">
+    <ul class="nav-list" id="navList">
+      <li><a href="#sec1"><span class="step-num">1</span> بيئة العمل (Anaconda &amp; Jupyter)</a></li>
+      <li><a href="#sec2"><span class="step-num">2</span> المتغيرات وأنواع البيانات (Basics)</a></li>
+      <li><a href="#sec3"><span class="step-num">3</span> الشروط والإدخال (If &amp; Input)</a></li>
+      <li><a href="#sec4"><span class="step-num">4</span> هياكل البيانات (List, Tuple, Dict)</a></li>
+      <li><a href="#sec5"><span class="step-num">5</span> مكتبة Pandas (Series &amp; DataFrame)</a></li>
+      <li><a href="#sec6"><span class="step-num">6</span> استيراد واستكشاف الملفات (Get Data)</a></li>
+      <li><a href="#sec7"><span class="step-num">7</span> السحب والفلترة (Select &amp; Filter)</a></li>
+      <li><a href="#sec8"><span class="step-num">8</span> تنظيف البيانات (Data Cleaning)</a></li>
+      <li><a href="#sec9"><span class="step-num">9</span> الأعمدة المحسوبة والتواريخ (Dates)</a></li>
+      <li><a href="#sec10"><span class="step-num">10</span> التجميع والجداول المحورية (Group &amp; Pivot)</a></li>
+      <li><a href="#sec11"><span class="step-num">11</span> دمج الجداول (Relations &amp; Merge)</a></li>
+      <li><a href="#sec12"><span class="step-num">12</span> الرسوم البيانية (Charts &amp; Combo)</a></li>
+      <li><a href="#sec13"><span class="step-num">13</span> المختبر الشامل (End-to-End Pipeline)</a></li>
+    </ul>
+  </aside>
+
+  <!-- =========================================================
+       MAIN CONTENT (Sections 1 to 13)
+       ========================================================= -->
+  <main id="mainContent">
+    <div class="hero">
+      <h1>الدليل العملي التفاعلي لتحليل البيانات باستخدام Python</h1>
+      <p>مرتب خطوة بخطوة من فتح برنامج Jupyter Notebook، مروراً بأساسيات البرمجة، واستيراد ملفات Excel/CSV، وتنظيف البيانات، وحتى بناء الجداول المحورية والرسوم البيانية المركبة.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+        <span class="author-tag">Summary By: Dr. Peter Ramsis</span>
+        <span style="font-size:0.82rem; color:var(--var-highlight);">💡 غيّر <b>اسم الملف</b> أو <b>اسم المتغير (data)</b> من الشريط العلوي وسيتم تحديث جميع الأكواد فوراً!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Anaconda & Jupyter Setup -->
+    <section class="module" id="sec1">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">1</span> تشغيل بيئة العمل واختصارات Jupyter Notebook</h2>
+        <span class="stage-pill">البداية والتهيئة</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">خطوات فتح البرنامج وبدء ملف عمل جديد</span>
+          <span class="cmd-purpose">التشغيل والحفظ</span>
+        </div>
+        <p class="cmd-desc">
+          1. نفتح قائمة Start ونشغل <b>Anaconda Navigator</b> (يُفضل عدم عمل Update إذا طلب، وفي Windows 11 تأكد من سماح Security).<br>
+          2. نضغط <b>Launch</b> أسفل أداة <b>Jupyter Notebook</b> (سيفتح في المتصفح Browser).<br>
+          3. من أعلى اليمين نختار <b>New ➔ Python 3</b> لفتح نوتبوك جديدة، ونضغط على العنوان بالأعلى لتسمية الملف.<br>
+          4. لحفظ العمل أو تصديره: من قائمة <b>File ➔ Download as ➔ HTML</b> (لعرض الكود والنتائج كصفحة ثابتة) أو Save كملف Jupyter <code>.ipynb</code>.
+        </p>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>الاختصار / الزر</th>
+              <th>الوظيفة العملية داخل Jupyter</th>
+              <th>ملاحظة هامة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Shift + Enter</code></td>
+              <td>تشغيل الخلية الحالية (Run) والانتقال لخلية جديدة أسفلها</td>
+              <td>الأكثر استخداماً أثناء بناء الخطوات</td>
+            </tr>
+            <tr>
+              <td><code>Ctrl + Enter</code></td>
+              <td>تشغيل الخلية الحالية وإظهار الناتج دون فتح خلية جديدة</td>
+              <td>ممتاز لتجربة وتعديل آخر خطوة</td>
+            </tr>
+            <tr>
+              <td>لون الخلية <b>أخضر</b></td>
+              <td>وضع الكتابة (Edit Mode) داخل الخلية</td>
+              <td>اضغط <code>Esc</code> للخروج لوضع الأوامر</td>
+            </tr>
+            <tr>
+              <td>لون الخلية <b>أزرق</b></td>
+              <td>وضع الأوامر (Command Mode) خارج الخلية</td>
+              <td>اضغط <code>A</code> لإضافة خلية أعلى، <code>B</code> لأسفل، <code>DD</code> لحذف خلية</td>
+            </tr>
+            <tr>
+              <td><code>M</code> (في الوضع الأزرق)</td>
+              <td>تحويل الخلية إلى عنوان نصي (Markdown)</td>
+              <td>اكتب <code># </code> للعنوان الرئيسي و <code>## </code> للفرعي</td>
+            </tr>
+            <tr>
+              <td>زر <code>⏩</code> (Restart &amp; Run All)</td>
+              <td>إعادة تشغيل كل الخلايا بالترتيب من البداية</td>
+              <td>ضروري لو حذفت خلية بها متغير قديم حتى لا يظل محفوظاً في الذاكرة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Variables & Data Types -->
+    <section class="module" id="sec2">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">2</span> المتغيرات، أنواع البيانات، والعمليات الأساسية</h2>
+        <span class="stage-pill">أساسيات بايثون</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">Variables &amp; Print() — المتغيرات والطباعة</span>
+          <span class="cmd-purpose">تخزين القيم وعرضها</span>
+        </div>
+        <p class="cmd-desc">
+          المتغير (Variable) هو "وعاء" نخزن فيه قيمة للرجوع إليها في باقي الخلايا. بايثون يتعامل دائماً مع <b>آخر قيمة</b> تم تشغيلها للمتغير. أي نص (String) يجب وضعه بين علامتي تنصيص <code>' '</code> أو <code>" "</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre>x = 100
+y = 200
+x = 50  # بايثون سيعتمد آخر قيمة وهي 50
+print(x + y)
+print("Python Data Analysis")</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec2-1')">▶️ جرب وعدّل المعادلة</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec2-1">
+          <div class="sandbox-header"><span>🧪 بيئة التجربة التفاعلية</span><button class="btn btn-try" onclick="runVarsLab()">تشغيل الكود (Run)</button></div>
+          <textarea class="sandbox-editor" id="ed-sec2-1">x = 50
+y = 200
+print(x + y)</textarea>
+          <div class="sandbox-output" id="out-sec2-1">اضغط Run لمشاهدة النتيجة...</div>
+        </div>
+        <div class="note-box">
+          <strong>⚠️ قاعدة قراءة الأخطاء (Error):</strong> معظم أوامر بايثون تُكتب بحروف صغيرة (Small) مثل <code>print()</code> وليس <code>Print()</code>. إذا ظهر Error، اقرأ <b>آخر سطر</b> في الرسالة لمعرفة سبب الخطأ مباشرة.
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">type() &amp; Data Types — فحص أنواع البيانات والمقارنات</span>
+          <span class="cmd-purpose">معرفة نوع البيان</span>
+        </div>
+        <p class="cmd-desc">
+          أنواع البيانات الأساسية 4: <b>Integer</b> (رقم صحيح)، <b>Float</b> (رقم عشري)، <b>String</b> (نص)، <b>Boolean</b> (منطقي True/False). للمقارنة هل القيمتان متساويتان نستخدم <code>==</code> وليس <code>=</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre>print(type(10))        # int (رقم صحيح)
+print(type(10.5))      # float (رقم عشري)
+print(type("Alex"))    # str (نص)
+print(type(10 > 5))    # bool (منطقي)
+print(5 == 5)          # True (علامة == للتأكد من التساوي)</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Conditionals & Input -->
+    <section class="module" id="sec3">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">3</span> الجمل الشرطية والإدخال التفاعلي (If &amp; Input)</h2>
+        <span class="stage-pill">المنطق واتخاذ القرار</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">input() &amp; if / elif / else — التفاعل مع المستخدم وتطبيق الشروط</span>
+          <span class="cmd-purpose">تصنيف البيانات بالشروط</span>
+        </div>
+        <p class="cmd-desc">
+          نستخدم <code>int(input())</code> لاستقبال رقم من المستخدم، و <code>str(input())</code> لاستقبال نص. في قاعدة <code>if</code> نبدأ بأول شرط بـ <code>if</code>، وباقي الشروط بـ <code>elif</code>، وآخر احتمال بـ <code>else</code>، ولا ننسى النقطتين <code>:</code> بعد كل شرط والمسافة البادئة (Indentation) قبل <code>print</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre># مثال 1: تقدير الدرجات
+d = int(input('Enter Score: '))
+if d > 90:
+    print('A')
+elif d >= 80:
+    print('B')
+elif d >= 50:
+    print('C')
+else:
+    print('D')
+
+# مثال 2: الترحيب بالمدينة
+city = str(input('Enter City: '))
+if city == 'Alex':
+    print('Welcome to Alex')
+elif city == 'Cairo':
+    print('Welcome to Cairo')
+else:
+    print('Goodbye')</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec3-1')">▶️ جرب شرط If بنفسك</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec3-1">
+          <div class="sandbox-header"><span>🧪 جرب إدخال درجة أو مدينة</span></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <input type="number" id="testScore" value="85" placeholder="اكتب الدرجة" style="padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+            <input type="text" id="testCity" value="Alex" placeholder="اكتب المدينة (Alex / Cairo)" style="padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+            <button class="btn btn-try" onclick="runIfLab()">تنفيذ الشرط (Run)</button>
+          </div>
+          <div class="sandbox-output" id="out-sec3-1">Result: Grade = B | Welcome to Alex</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Data Structures & Brackets -->
+    <section class="module" id="sec4">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">4</span> هياكل البيانات والأقواس (List, Tuple, Dictionary, Indexing)</h2>
+        <span class="stage-pill">فهم الأقواس قبل Pandas</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">أهم قاعدة للأقواس في Python &amp; Pandas</span>
+          <span class="cmd-purpose">تجنب أخطاء الأقواس</span>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>نوع القوس</th>
+              <th>الاسم</th>
+              <th>الاستخدام في بايثون وتحليل البيانات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>( )</code></td>
+              <td>Parentheses (أقواس عادية)</td>
+              <td>بعد أي <b>أمر/دالة</b> مثل <code>print()</code>, <code>head()</code> أو لتعريف <b>Tuple</b> ثابت لا يتغير</td>
+            </tr>
+            <tr>
+              <td><code>[ ]</code></td>
+              <td>Square Brackets (أقواس مربعة)</td>
+              <td>لتعريف <b>List</b> (قائمة)، أو سحب <b>عمود</b> من جدول، أو تحديد موضع <b>Index</b> (يبدأ العد من 0)</td>
+            </tr>
+            <tr>
+              <td><code>[[ ]]</code></td>
+              <td>Double Brackets (قوسين مربعين)</td>
+              <td>لسحب <b>أكثر من عمود</b> معاً من الجدول (كأنك تضغط Ctrl في الإكسل)</td>
+            </tr>
+            <tr>
+              <td><code>{ }</code></td>
+              <td>Curly Braces (أقواس مجعدة)</td>
+              <td>لتعريف <b>Dictionary</b> (قاموس: عنوان عمود <code>:</code> ومحتواه) لبناء جدول</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">String Indexing &amp; Slicing — العد من الشمال واليمين</span>
+          <span class="cmd-purpose">استخراج الحروف والنصوص</span>
+        </div>
+        <p class="cmd-desc">
+          العد من الشمال لليمين يبدأ دائماً من <b>Zero (0)</b> والمسافة (Space) تُحسب كحرف. أما العد من اليمين للشمال فيبدأ من <b><code>-1</code></b> (وليس صفر).
+        </p>
+        <div class="code-wrapper">
+          <pre>s = 'Data analysis'
+print(len(s))       # 13 (12 حرف + 1 مسافة)
+print(s[0])         # 'D' (أول حرف)
+print(s[4])         # ' ' (المسافة)
+print(s[-1])        # 's' (آخر حرف من اليمين)
+print(s[-4])        # 'y' (رابع حرف من اليمين)
+print(s.upper())    # 'DATA ANALYSIS' (حروف كبيرة)
+print(s.lower())    # 'data analysis' (حروف صغيرة)
+print(s.isupper())  # False (هل كل الحروف كبيرة؟)</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec4-1')">▶️ جرب Indexing على أي نص</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec4-1">
+          <div class="sandbox-header"><span>🧪 مختبر النصوص والعد</span></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <input type="text" id="idxText" value="Data analysis" style="padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+            <input type="number" id="idxPos" value="-4" style="width:70px; padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+            <button class="btn btn-try" onclick="runIdxLab()">احسب الحرف</button>
+          </div>
+          <div class="sandbox-output" id="out-sec4-1">len = 13 | s[-4] = 'y' | upper = 'DATA ANALYSIS'</div>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">List, Tuple &amp; Dictionary — القوائم والقواميس</span>
+          <span class="cmd-purpose">تخزين وتعديل المجموعات</span>
+        </div>
+        <p class="cmd-desc">
+          <b>List <code>[ ]</code></b> قابلة للتعديل والإضافة والحذف والترتيب، بينما <b>Tuple <code>( )</code></b> ثابتة لا تقبل التعديل. أما <b>Dictionary <code>{ }</code></b> فهو أساس الجداول حيث يتكون من Key (اسم العمود) و Value (القيم).
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. عمليات القائمة (List)
+name = ['Ahmed', 'Ali', 'Mona']
+print(len(name))            # 3 (عدد العناصر)
+name.append('Nour')         # إضافة عنصر في نهاية القائمة
+name.insert(1, 'Heba')      # إضافة عنصر في موضع محدد (رقم 1)
+name.remove('Ali')          # حذف بالاسم
+name.pop(0)                 # حذف برقم الـ Index
+name.sort()                 # ترتيب تصاعدي (A -> Z)
+name.sort(reverse=True)     # ترتيب تنازلي (Z -> A) - لاحظ T كابيتال
+
+# 2. القائمة الثابتة (Tuple)
+b = (10, 20, 30)            # لا تقبل append أو remove
+
+# 3. القاموس (Dictionary)
+e = {'name': ['Mohamed', 'Ali', 'Amr'], 'Age': [25, 12, 33]}
+print(e.keys())             # يستدعي أسماء الأعمدة (Headers) فقط
+print(e.values())           # يستدعي المحتوى بدون أسماء الأعمدة</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Pandas Series & DataFrame -->
+    <section class="module" id="sec5">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">5</span> مكتبة Pandas وبناء الجداول (Series &amp; DataFrame)</h2>
+        <span class="stage-pill">بداية تحليل البيانات</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">import pandas as pd — استدعاء المكتبة</span>
+          <span class="cmd-purpose">تفعيل أدوات التحليل</span>
+        </div>
+        <p class="cmd-desc">
+          تُشبه مكتبة <b>Pandas</b> شريط الأدوات (Toolbar) في Excel. أول سطر في أي مشروع تحليل بيانات هو استدعاؤها واختصارها باسم <code>pd</code> (وكذلك <code>numpy as np</code> للعمليات الرياضية والمصفوفات).
+        </p>
+        <div class="code-wrapper">
+          <pre>import pandas as pd
+import numpy as np</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">pd.Series() vs pd.DataFrame() — عمود واحد أم جدول كامل؟</span>
+          <span class="cmd-purpose">إنشاء الجداول من الصفر</span>
+        </div>
+        <p class="cmd-desc">
+          • <b><code>pd.Series()</code></b> (لاحظ S كابيتال): يُنشئ عموداً واحداً فقط (1D) وله Index.<br>
+          • <b><code>pd.DataFrame()</code></b> (لاحظ D و F كابيتال): يُنشئ جدولاً كاملاً (2D) من صفوف وأعمدة اعتماداً على Dictionary.<br>
+          • <b>قاعدة المناداة على المتغير:</b> عندما تنشئ جدولاً جديداً (From Scratch)، اكتب اسم المتغير في سطر جديد ليظهر لك الجدول. أما في الحسابات المباشرة (Calculations) فيظهر الناتج فوراً.
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. إنشاء Series (عمود واحد مع تسمية الـ Index)
+s = pd.Series(['Mohamed', 25, 'Alex'], index=['Name', 'Age', 'City'])
+print(s)
+
+# 2. إنشاء DataFrame (جدول كامل من Dictionary)
+n = pd.DataFrame({
+    'name': ['Ahmed', 'Mohamed', 'Ramy'],
+    'math': [40, 50, 45],
+    'english': [42, 45, 50]
+})
+n  # المناداة على المتغير لعرض الجدول</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec5-1')">▶️ معاينة الجدول الناتج</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec5-1">
+          <div class="sandbox-header"><span>📊 معاينة جدول DataFrame (n)</span></div>
+          <div class="sandbox-output">
+            <table class="mini-table">
+              <thead><tr><th>Index</th><th>name</th><th>math</th><th>english</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>Ahmed</td><td>40</td><td>42</td></tr>
+                <tr><td>1</td><td>Mohamed</td><td>50</td><td>45</td></tr>
+                <tr><td>2</td><td>Ramy</td><td>45</td><td>50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>💡 فرق جوهري في Pandas:</strong> <code>n.keys()</code> تُكتب بأقواس، بينما <code>n.values</code> تُكتب <b>بدون أقواس</b> وتُخرج بيانات الجدول كمصفوفة Array.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Get Data & Inspection -->
+    <section class="module" id="sec6">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">6</span> استيراد الملفات واستكشافها (Get Data &amp; Inspection)</h2>
+        <span class="stage-pill">الخطوة 1 في أي مشروع عملي</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">قراءة ملفات Excel أو CSV (يتحدث تلقائياً من الشريط العلوي!)</span>
+          <span class="cmd-purpose">فتح الملف وتخزينه في متغير</span>
+        </div>
+        <p class="cmd-desc">
+          نكتب <code>pd.read_</code> ثم نضغط زر <b>Tab</b> لاختيار نوع الملف (<code>read_excel</code> أو <code>read_csv</code>). ننسخ مسار الملف (Copy as path) ونضع حرف <b><code>r</code></b> قبل علامة التنصيص <code>r"..."</code> حتى لا يحدث خطأ بسبب علامة <code>\</code> في مسارات الويندوز. وإذا كان هناك صفوف فارغة أو عناوين زائدة في أعلى الملف نستخدم <code>skiprows=N</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre id="code-read-file">import pandas as pd
+
+# قراءة الملف وتخزينه في المتغير
+<span class="dyn-var" data-var="df">data</span> = <span class="dyn-var" data-var="readfunc">pd.read_excel</span>(r"<span class="dyn-var" data-var="path">C:\Data\Sales_2026.xlsx</span>")
+
+# في حالة وجود صفوف زائدة في أول الملف (مثلاً 5 صفوف) نحذفها هكذا:
+# <span class="dyn-var" data-var="df">data</span> = <span class="dyn-var" data-var="readfunc">pd.read_excel</span>(r"<span class="dyn-var" data-var="path">C:\Data\Sales_2026.xlsx</span>", skiprows=5)
+
+<span class="dyn-var" data-var="df">data</span>.head()</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود بمسار ملفك</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec6-1')">▶️ محاكاة فتح الملف واستعراض أول 5 صفوف</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec6-1">
+          <div class="sandbox-header"><span>📂 معاينة البيانات المقروءة من: <span class="dyn-var" data-var="path">C:\Data\Sales_2026.xlsx</span></span></div>
+          <div class="sandbox-output" id="out-sec6-1"></div>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">فحص هيكل البيانات، القيم الفارغة، والتكرارات</span>
+          <span class="cmd-purpose">تشخيص جودة البيانات</span>
+        </div>
+        <p class="cmd-desc">
+          فور فتح أي ملف، ننفذ هذه الأوامر الأربعة بالترتيب لاكتشاف عدد الصفوف والأعمدة، أنواع البيانات (هل التاريخ مقروء كـ Object أم Date؟)، عدد القيم الفارغة (Null)، وهل يوجد صفوف مكررة (Duplicates):
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. تقرير شامل عن عدد الصفوف، الأعمدة، والأنواع (Dtype)
+<span class="dyn-var" data-var="df">data</span>.info()
+
+# 2. عرض أول 5 صفوف (أو اكتب رقماً مثل head(3))، وآخر 5 صفوف
+<span class="dyn-var" data-var="df">data</span>.head()
+<span class="dyn-var" data-var="df">data</span>.tail()
+
+# 3. حساب مجموع القيم الفارغة (Null / NaN) في كل عمود
+<span class="dyn-var" data-var="df">data</span>.isnull().sum()
+
+# 4. فحص هل يوجد تكرار في الصفوف (True / False)
+<span class="dyn-var" data-var="df">data</span>.duplicated().sum()</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أوامر الفحص</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec6-2')">▶️ تشغيل تقرير الفحص (info &amp; isnull)</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec6-2">
+          <div class="sandbox-header"><span>🔍 نتيجة الفحص على الجدول</span></div>
+          <div class="sandbox-output" id="out-sec6-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Select, Filter & Unique -->
+    <section class="module" id="sec7">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">7</span> سحب الأعمدة، الفلترة، والتكرارات (Select, Filter &amp; Unique)</h2>
+        <span class="stage-pill">الاستعلام والبحث</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">سحب عمود واحد أو عدة أعمدة + القيم الفريدة (unique / nunique)</span>
+          <span class="cmd-purpose">اختيار الأعمدة</span>
+        </div>
+        <p class="cmd-desc">
+          لسحب عمود واحد نستخدم قوساً واحداً <code>['City']</code> أو النقطة <code>.City</code>. لسحب أكثر من عمود نفتح قوسين مربعين <code>[['City', 'Price']]</code>. ولا تنسَ مطابقة حالة الحروف (Spelling) بدقة.
+        </p>
+        <div class="code-wrapper">
+          <pre># سحب عمود واحد
+<span class="dyn-var" data-var="df">data</span>['City']
+
+# سحب عمودين أو أكثر معاً
+<span class="dyn-var" data-var="df">data</span>[['City', 'Price']]
+
+# استخراج أسماء المدن بدون تكرار (Unique) وعددها (nunique)
+<span class="dyn-var" data-var="df">data</span>['City'].unique()     # الناتج: ['Alex', 'Cairo', 'Giza']
+<span class="dyn-var" data-var="df">data</span>['City'].nunique()    # الناتج: 3</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">الفلترة الشرطية (Filtering Records)</span>
+          <span class="cmd-purpose">تصفية الصفوف حسب شرط</span>
+        </div>
+        <p class="cmd-desc">
+          لإظهار الصفوف (Records) الكاملة التي تحقق شرطاً معيناً، نكتب اسم الجدول ثم نفتح <code>[ ]</code> ونضع بداخله الشرط كاملاً. إذا كتبت الشرط بدون اسم الجدول الخارجي سيُخرج لك True/False فقط!
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. فلترة نصية: إظهار كل صفوف مدينة الجيزة
+<span class="dyn-var" data-var="df">data</span>[<span class="dyn-var" data-var="df">data</span>['City'] == 'Giza']
+
+# 2. فلترة رقمية: إظهار المنتجات التي سعرها أكبر من أو يساوي 500
+<span class="dyn-var" data-var="df">data</span>[<span class="dyn-var" data-var="df">data</span>['Price'] >= 500]
+
+# 3. فلترة بالتاريخ: كل البيانات بعد يوم 15 يناير 2022
+<span class="dyn-var" data-var="df">data</span>[<span class="dyn-var" data-var="df">data</span>['Date'] >= '2022-01-15']
+
+# 4. فلترة الصفوف التي تحتوي على Null في عمود معين (نستخدم .isnull() بدون ==)
+<span class="dyn-var" data-var="df">data</span>[<span class="dyn-var" data-var="df">data</span>['Nationality'].isnull()]</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أوامر الفلترة</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec7-1')">▶️ جرب الفلترة التفاعلية على البيانات</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec7-1">
+          <div class="sandbox-header"><span>🎯 اختر شرط الفلترة وشاهد الصفوف الناتجة</span></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <select id="filterCity" style="padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+              <option value="ALL">كل المدن (All Cities)</option>
+              <option value="Alex">City == 'Alex'</option>
+              <option value="Cairo">City == 'Cairo'</option>
+              <option value="Giza">City == 'Giza'</option>
+            </select>
+            <input type="number" id="filterMinPrice" value="0" placeholder="أقل سعر (Price >=)" style="width:130px; padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+            <button class="btn btn-try" onclick="runFilterLab()">تطبيق الفلتر</button>
+          </div>
+          <div class="sandbox-output" id="out-sec7-1"></div>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">value_counts() &amp; reset_index() — حساب التكرارات وتحويلها لجدول</span>
+          <span class="cmd-purpose">تحليل التكرار</span>
+        </div>
+        <p class="cmd-desc">
+          يحسب <code>value_counts()</code> عدد مرات تكرار كل قيمة أو كل زوج من القيم (مثلاً: كم مرة تكررت مدينة Alex بسعر 500). ولتحويل الناتج إلى جدول منظم نضيف <code>.reset_index()</code> أو <code>.to_frame()</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre># حساب تكرار المدينة مع السعر وتحويل الناتج لجدول منظم برقم Index
+<span class="dyn-var" data-var="df">data</span>[['City', 'Price']].value_counts().reset_index()</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Data Cleaning -->
+    <section class="module" id="sec8">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">8</span> تنظيف البيانات (Data Cleaning: Nulls &amp; Duplicates)</h2>
+        <span class="stage-pill">أهم مرحلة قبل التحليل</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">القاعدة الذهبية: inplace=True</span>
+          <span class="cmd-purpose">حفظ التعديل في الجدول الأصلي</span>
+        </div>
+        <div class="note-box" style="margin-top:0;">
+          <strong>🔑 تذكر دائماً:</strong> أي أمر تنظيف (<code>dropna</code>, <code>fillna</code>, <code>drop_duplicates</code>, <code>set_index</code>) بدون <code>inplace=True</code> يعرض لك النتيجة كـ "بروفة" مؤقتة فقط ولا يغيّر الجدول الأصلي! لإثبات التعديل نهائياً أضف <code>inplace=True</code>.
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">أولاً: علاج القيم الفارغة (Null / NaN) — الحذف أو التعويض</span>
+          <span class="cmd-purpose">dropna &amp; fillna</span>
+        </div>
+        <p class="cmd-desc">
+          • <b>الحذف (<code>dropna</code>):</b> حذف كل صف فيه Null غير واقعي؛ الأفضل تحديد العمود الحساس فقط عبر <code>subset=['Name']</code> (مثل اسم العميل الذي لا يمكن تخمينه).<br>
+          • <b>التعويض (<code>fillna</code>):</b> تعويض القيم الفارغة بقيمة محددة (مثل <code>0</code> للأرقام أو <code>'None'</code> للنصوص)، أو تعويض عدة أعمدة دفعة واحدة باستخدام Dictionary، أو عمل <b>Fill Down / Fill Up</b> للخلايا المدمجة (Unmerge).
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. حذف الصفوف التي بها Null في عمود محدد فقط (مثل الاسم أو الجنسية)
+<span class="dyn-var" data-var="df">data</span>.dropna(subset=['Name'], inplace=True)
+
+# 2. تعويض Null في الجدول كله بصفر
+<span class="dyn-var" data-var="df">data</span>.fillna(0, inplace=True)
+
+# 3. تعويض أكثر من عمود بقيم مختلفة في خطوة واحدة (Dictionary)
+<span class="dyn-var" data-var="df">data</span>.fillna({'Product': 'None', 'Quantity': 0}, inplace=True)
+
+# 4. علاج الخلايا المدمجة في Excel (Fill Down & Fill Up)
+<span class="dyn-var" data-var="df">data</span>.fillna(method='ffill', inplace=True)  # Fill Down (ينسخ القيمة من أعلى لأسفل)
+<span class="dyn-var" data-var="df">data</span>.fillna(method='bfill', inplace=True)  # Fill Up (ينسخ القيمة من أسفل لأعلى)</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أوامر علاج Null</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec8-1')">▶️ جرب Fill Down (ffill) عملياً</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec8-1">
+          <div class="sandbox-header"><span>🧹 محاكاة علاج الخلايا الفارغة (ffill vs fillna(0))</span></div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <button class="btn btn-try" onclick="runCleanLab('ffill')">تطبيق ffill (Fill Down)</button>
+            <button class="btn btn-copy" onclick="runCleanLab('zero')">تطبيق fillna(0)</button>
+            <button class="btn btn-try" style="background:#f59e0b; color:#000;" onclick="runCleanLab('reset')">إعادة للبيانات الخام</button>
+          </div>
+          <div class="sandbox-output" id="out-sec8-1"></div>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">ثانياً: اكتشاف وحذف التكرارات (Duplicated &amp; drop_duplicates)</span>
+          <span class="cmd-purpose">إزالة الصفوف المكررة</span>
+        </div>
+        <div class="code-wrapper">
+          <pre># 1. عرض الصفوف المكررة بالكامل لفحصها قبل الحذف
+<span class="dyn-var" data-var="df">data</span>[<span class="dyn-var" data-var="df">data</span>.duplicated()]
+
+# 2. حذف الصفوف المكررة من الجدول نهائياً
+<span class="dyn-var" data-var="df">data</span>.drop_duplicates(inplace=True)
+
+# 3. حذف التكرار بناءً على عمود معين (مثل كود العميل Id)
+<span class="dyn-var" data-var="df">data</span>.drop_duplicates(subset='Id', inplace=True)</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أوامر التكرار</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: Calculated Columns & Dates -->
+    <section class="module" id="sec9">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">9</span> إضافة أعمدة محسوبة والتعامل مع التواريخ (Dates &amp; Columns)</h2>
+        <span class="stage-pill">هندسة الأعمدة</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">Insert Column — إضافة عمود جديد محسوب (مثل Total)</span>
+          <span class="cmd-purpose">عمليات حسابية بين الأعمدة</span>
+        </div>
+        <p class="cmd-desc">
+          لإنشاء عمود جديد في الجدول نكتب <code>data['New_Col'] = ...</code> فيتم إضافته تلقائياً في نهاية الجدول، ثم ننادي على اسم الجدول للتأكد من ظهوره.
+        </p>
+        <div class="code-wrapper">
+          <pre># ضرب عمود السعر في الكمية وإضافته كعمود جديد باسم total
+t = <span class="dyn-var" data-var="df">data</span>['Price'] * <span class="dyn-var" data-var="df">data</span>['Quantity']
+<span class="dyn-var" data-var="df">data</span>['total'] = t
+
+# أو مباشرة في سطر واحد:
+<span class="dyn-var" data-var="df">data</span>['total'] = <span class="dyn-var" data-var="df">data</span>['Price'] * <span class="dyn-var" data-var="df">data</span>['Quantity']
+<span class="dyn-var" data-var="df">data</span>.head()</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ الكود</button>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">التواريخ (pd.to_datetime) واستخراج السنة والشهر والربع واليوم</span>
+          <span class="cmd-purpose">تحليل البيانات الزمنية</span>
+        </div>
+        <p class="cmd-desc">
+          في ملفات CSV غالباً يقرأ بايثون عمود التاريخ كنص (<code>object</code>). يجب أولاً تحويله إلى تاريخ حقيقي عبر <code>pd.to_datetime()</code>، وبعدها يمكنك استخراج السنة والشهر والربع (<code>.dt.year</code>) أو تحويل التاريخ إلى Index لاستخراج أسماء الأيام والشهور (<code>.day_name()</code>).
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. تحويل عمود التاريخ من نص (object) إلى تاريخ (datetime)
+<span class="dyn-var" data-var="df">data</span>['Date'] = pd.to_datetime(<span class="dyn-var" data-var="df">data</span>['Date'])
+
+# 2. استخراج السنة، الشهر، الربع السنوي، ورقم اليوم كأعمدة جديدة
+<span class="dyn-var" data-var="df">data</span>['year']    = <span class="dyn-var" data-var="df">data</span>['Date'].dt.year
+<span class="dyn-var" data-var="df">data</span>['month']   = <span class="dyn-var" data-var="df">data</span>['Date'].dt.month
+<span class="dyn-var" data-var="df">data</span>['quarter'] = <span class="dyn-var" data-var="df">data</span>['Date'].dt.quarter
+<span class="dyn-var" data-var="df">data</span>['day']     = <span class="dyn-var" data-var="df">data</span>['Date'].dt.day
+
+# 3. استخراج اسم اليوم واسم الشهر (بعد جعل التاريخ هو الـ Index)
+<span class="dyn-var" data-var="df">data</span>.set_index(<span class="dyn-var" data-var="df">data</span>['Date'], inplace=True)
+<span class="dyn-var" data-var="df">data</span>['day_name']   = <span class="dyn-var" data-var="df">data</span>.index.day_name()
+<span class="dyn-var" data-var="df">data</span>['month_name'] = <span class="dyn-var" data-var="df">data</span>.index.month_name()</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أكواد التواريخ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: GroupBy, Agg & Pivot Table -->
+    <section class="module" id="sec10">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">10</span> التجميع الإحصائي والجداول المحورية (GroupBy, Agg &amp; Pivot Table)</h2>
+        <span class="stage-pill">صناعة الـ Analysis</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">agg() &amp; groupby() — التجميع متعدد المستويات والعمليات</span>
+          <span class="cmd-purpose">تلخيص الأرقام حسب الفئات</span>
+        </div>
+        <p class="cmd-desc">
+          في <code>groupby</code>: العمود النصي الذي نُجمّع به يُكتب بين قوسين عاديين <code>('City')</code>، والعمود الرقمي الذي نحسب عليه يُكتب بين قوسين مربعين <code>['Price']</code>، ثم نضع العملية الحسابية <code>.sum()</code> أو نجمع عدة عمليات معاً عبر <code>.agg(['sum', 'mean', 'max', 'min'])</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. إحصائيات مجمعة لعمود واحد (Sum, Mean, Max, Min)
+<span class="dyn-var" data-var="df">data</span>['Price'].agg(['sum', 'max', 'min', 'mean'])
+
+# 2. تجميع المبيعات والكميات حسب المنطقة وتخزينها في متغير x للرسم البياني
+x = <span class="dyn-var" data-var="df">data</span>.groupby('Region')[['Quantity', 'Sales']].sum()
+x
+
+# 3. التجميع مباشرة بالسنة والشهر والربع دون الحاجة لفصلهم في أعمدة مستقلة!
+<span class="dyn-var" data-var="df">data</span>.groupby([<span class="dyn-var" data-var="df">data</span>['Date'].dt.year, <span class="dyn-var" data-var="df">data</span>['Date'].dt.month])['total'].sum()
+
+# 4. تجميع أكثر من عمود رقمي مع أكثر من عملية حسابية
+<span class="dyn-var" data-var="df">data</span>.groupby('City')[['Sales', 'Profit', 'total']].agg(['sum', 'mean'])</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أكواد GroupBy</button>
+          <button class="btn btn-try" onclick="toggleLab('lab-sec10-1')">▶️ جرب GroupBy التفاعلي</button>
+        </div>
+        <div class="sandbox-panel" id="lab-sec10-1">
+          <div class="sandbox-header"><span>📈 تجميع فوري للبيانات حسب العمود المختار</span></div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <select id="grpCol" style="padding:5px; border-radius:5px; background:#111827; color:#fde047; border:1px solid #374151;">
+              <option value="City">Group by City</option>
+              <option value="Region">Group by Region</option>
+              <option value="Product">Group by Product</option>
+            </select>
+            <button class="btn btn-try" onclick="runGroupLab()">احسب الإجمالي والمتوسط</button>
+          </div>
+          <div class="sandbox-output" id="out-sec10-1"></div>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">pd.pivot_table() — بناء الجدول المحوري (مثل Excel Pivot Table)</span>
+          <span class="cmd-purpose">مقارنة متقاطعة (صفوف × أعمدة)</span>
+        </div>
+        <p class="cmd-desc">
+          مكونات الجدول المحوري في بايثون مطابقة تماماً للإكسل:<br>
+          • <code>index</code> = الصفوف (Rows) | • <code>columns</code> = الأعمدة (Columns) | • <code>values</code> = القيم الرقمية (Values) | • <code>aggfunc</code> = نوع الحساب (<code>'sum'</code>, <code>'mean'</code>, <code>'max'</code>).
+        </p>
+        <div class="code-wrapper">
+          <pre>pd.pivot_table(<span class="dyn-var" data-var="df">data</span>, index='City', columns='Region', values='total', aggfunc='sum')</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ كود Pivot Table</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: Relations & Merge -->
+    <section class="module" id="sec11">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">11</span> ربط ودمج الجداول (Relations &amp; pd.merge)</h2>
+        <span class="stage-pill">بديل VLOOKUP و Merge Queries</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">pd.merge(z, y, how='...', on='Code') — أنواع الربط الأربعة</span>
+          <span class="cmd-purpose">دمج جدولين عبر عمود مشترك</span>
+        </div>
+        <p class="cmd-desc">
+          نربط جدولين <code>z</code> و <code>y</code> بناءً على عمود مشترك مثل <code>on='Code'</code>، ونحدد طريقة الربط عبر <code>how</code>:
+        </p>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>نوع الربط (how)</th>
+              <th>ماذا يفعل بالضبط؟</th>
+              <th>التعامل مع القيم غير الموجودة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>how='inner'</code></td>
+              <td>يأخذ الأكواد <b>المشتركة فقط</b> بين الجدولين</td>
+              <td>يحذف أي صف غير موجود في أحد الجدولين</td>
+            </tr>
+            <tr>
+              <td><code>how='outer'</code></td>
+              <td>يأخذ <b>كل الصفوف</b> من الجدولين معاً</td>
+              <td>يعوض القيم الناقصة بـ <code>NaN</code></td>
+            </tr>
+            <tr>
+              <td><code>how='left'</code></td>
+              <td>يعتبر <b>الجدول الأول (z)</b> هو الأساس ويأخذ كل صفوفه</td>
+              <td>يضع <code>NaN</code> أمام الصفوف غير الموجودة في الجدول الثاني</td>
+            </tr>
+            <tr>
+              <td><code>how='right'</code></td>
+              <td>يعتبر <b>الجدول الثاني (y)</b> هو الأساس ويأخذ كل صفوفه</td>
+              <td>يضع <code>NaN</code> أمام الصفوف غير الموجودة في الجدول الأول</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="code-wrapper" style="margin-top:10px;">
+          <pre>m = pd.merge(z, y, how='inner', on='Code')
+m  # المناداة على الجدول الجديد المدمج</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ كود Merge</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 12: Charts & Combo Chart -->
+    <section class="module" id="sec12">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">12</span> الرسوم البيانية البسيطة والمركبة (Charts &amp; Combo Chart)</h2>
+        <span class="stage-pill">التصوير البصري للبيانات</span>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">أولاً: الرسوم البيانية الأساسية (Line, Bar, Pie, Area)</span>
+          <span class="cmd-purpose">رسم نتائج GroupBy</span>
+        </div>
+        <p class="cmd-desc">
+          نطبق أمر الرسم على جدول ملخص (مثل نتيجة <code>groupby</code> المخزنة في <code>x</code>). لاحظ أن الرسم الدائري <code>pie</code> يأخذ <code>colors=[...]</code> بالجمع، بينما باقي الرسوم تأخذ <code>color='...'</code> بالمفرد.
+        </p>
+        <div class="code-wrapper">
+          <pre># 1. رسم خطي (Line Chart)
+x.plot()
+
+# 2. رسم أعمدة (Column / Bar Chart) مع تحديد الألوان
+x.plot.bar(color='red')
+x.plot.bar(color=['red', 'green', 'y'])
+
+# 3. رسم دائري (Pie Chart) - لاحظ colors بالجمع
+x.plot.pie(colors=['red', 'y', 'green'])
+
+# 4. رسم مساحي (Area Chart)
+x.plot.area(color='skyblue')</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ أكواد الرسوم</button>
+        </div>
+      </div>
+
+      <div class="cmd-card">
+        <div class="cmd-top">
+          <span class="cmd-name">ثانياً: الرسم البياني المركب (Combo Chart — Bar + Line بمحورين Y)</span>
+          <span class="cmd-purpose">مقارنة Sales (أرقام كبيرة) مع Quantity (أرقام صغيرة)</span>
+        </div>
+        <p class="cmd-desc">
+          عندما نرسم عمودين مختلفين في مقياس الأرقام (مثل المبيعات <code>Sales</code> بالألوف والكميات <code>Quantity</code> بالعشرات) على نفس المحور، يختفي الخط الصغير! الحل هو رسم <b>Combo Chart</b> بخطوتين:<br>
+          1. رسم العمود الأكبر كأعمدة <code>kind='bar'</code> وتخزينه في متغير وليكن <code>s</code>.<br>
+          2. رسم العمود الأصغر كخط <code>kind='line'</code> مع تفعيل المحور الثانوي <code>secondary_y=True</code> وربطه بالرسم الأول عبر <code>ax=s</code>.
+        </p>
+        <div class="code-wrapper">
+          <pre># الخطوة 1: تجهيز جدول التجميع
+x = <span class="dyn-var" data-var="df">data</span>.groupby('Region')[['Quantity', 'Sales']].sum()
+
+# (اختياري) لفصلهم في رسمتين منفصلتين:
+# x.plot(subplots=True)
+
+# الخطوة 2: دمجهم في Combo Chart واحد بمحورين Y:
+s = x.plot(y='Sales', kind='bar')
+x.plot(y='Quantity', kind='line', secondary_y=True, ax=s, color='r')</pre>
+        </div>
+        <div class="code-actions">
+          <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ كود Combo Chart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 13: End-to-End Pipeline -->
+    <section class="module" id="sec13">
+      <div class="module-header">
+        <h2 class="module-title"><span class="step-num">13</span> المختبر الشامل: رحلة التحليل الكاملة من فتح الملف للرسم البياني</h2>
+        <span class="stage-pill">تطبيق عملي متكامل</span>
+      </div>
+      <p style="font-size:0.9rem; color:#cbd5e1;">
+        هذا الكود يجمع كل خطوات الدفتر بالترتيب في قالب جاهز للنسخ والتشغيل فوراً في Jupyter Notebook، ومربوط باسم الملف واسم الجدول الذي كتبته في الأعلى:
+      </p>
+      <div class="code-wrapper">
+        <pre># 1. استدعاء المكتبات
+import pandas as pd
+import numpy as np
+
+# 2. قراءة الملف
+<span class="dyn-var" data-var="df">data</span> = <span class="dyn-var" data-var="readfunc">pd.read_excel</span>(r"<span class="dyn-var" data-var="path">C:\Data\Sales_2026.xlsx</span>")
+
+# 3. الاستكشاف والفحص
+<span class="dyn-var" data-var="df">data</span>.info()
+print(<span class="dyn-var" data-var="df">data</span>.isnull().sum())
+
+# 4. التنظيف (حذف الصفوف بلا اسم، تعويض الأرقام بصفر، وحذف التكرار)
+<span class="dyn-var" data-var="df">data</span>.dropna(subset=['City'], inplace=True)
+<span class="dyn-var" data-var="df">data</span>.fillna(0, inplace=True)
+<span class="dyn-var" data-var="df">data</span>.drop_duplicates(inplace=True)
+
+# 5. تحويل التاريخ وإضافة عمود الإجمالي
+<span class="dyn-var" data-var="df">data</span>['Date'] = pd.to_datetime(<span class="dyn-var" data-var="df">data</span>['Date'])
+<span class="dyn-var" data-var="df">data</span>['total'] = <span class="dyn-var" data-var="df">data</span>['Price'] * <span class="dyn-var" data-var="df">data</span>['Quantity']
+
+# 6. التحليل (GroupBy + Pivot Table)
+summary = <span class="dyn-var" data-var="df">data</span>.groupby('Region')[['Quantity', 'total']].sum()
+pivot = pd.pivot_table(<span class="dyn-var" data-var="df">data</span>, index='City', columns='Region', values='total', aggfunc='sum')
+print(pivot)
+
+# 7. التصوير البصري (Combo Chart)
+ax = summary.plot(y='total', kind='bar')
+summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre>
+      </div>
+      <div class="code-actions">
+        <button class="btn btn-copy" onclick="copyCode(this)">📋 نسخ القالب الكامل للمشروع</button>
+      </div>
+
+      <div class="pipeline-box">
+        <div style="font-weight:800; color:var(--accent); margin-bottom:6px;">📊 معاينة بصرية حية لنتيجة الـ Analysis (إجمالي المبيعات حسب المنطقة):</div>
+        <div class="chart-canvas" id="liveChartBox"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER (Includes Version Number 1.0.001)
+         ========================================================= -->
+    <footer class="guide-footer">
+      <div>
+        <strong>Dr. Peter Ramsis</strong> · Python Data Analysis Interactive Guide
+      </div>
+      <div class="hub-nav-links">
+        <a class="hub-nav-btn" href="../">🏠 الرئيسية</a>
+        <a class="hub-nav-btn" href="../tableau/">📊 دليل Tableau</a>
+        <span class="version-pill">v1.0.001</span>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">✅ تم نسخ الكود بنجاح!</div>
+
+<script>
+  // =========================================================
+  // Sample Realistic Datasets for Interactive Simulations
+  // =========================================================
+  const rawSampleData = [
+    { Date: '2026-01-05', City: 'Alex',  Region: 'North', Product: 'Laptop',  Price: 1200, Quantity: 3 },
+    { Date: '2026-01-12', City: 'Cairo', Region: 'Central', Product: 'Phone', Price: 600,  Quantity: 5 },
+    { Date: '2026-01-18', City: 'Giza',  Region: 'Central', Product: 'Tablet',Price: 450,  Quantity: 4 },
+    { Date: '2026-02-02', City: 'Alex',  Region: 'North', Product: 'Phone',   Price: 600,  Quantity: 6 },
+    { Date: '2026-02-14', City: 'Giza',  Region: 'Central', Product: 'Laptop',Price: 1200, Quantity: 2 },
+    { Date: '2026-02-20', City: 'Mansoura', Region: 'Delta', Product: 'Monitor', Price: 350, Quantity: 7 }
+  ];
+
+  const dirtySampleData = [
+    { Region: 'North', City: 'Alex', Sales: 3600 },
+    { Region: null,    City: 'Alex', Sales: 2400 },
+    { Region: 'Central', City: 'Cairo', Sales: null },
+    { Region: null,    City: 'Giza', Sales: 1800 }
+  ];
+
+  // =========================================================
+  // Live Variable Synchronization (File Path, Type, Variable)
+  // =========================================================
+  const filePathInput = document.getElementById('filePathInput');
+  const fileTypeSelect = document.getElementById('fileTypeSelect');
+  const dfVarInput = document.getElementById('dfVarInput');
+
+  function syncVariables() {
+    let pathVal = filePathInput.value.trim() || 'C:\\Data\\Sales_2026.xlsx';
+    let varVal = dfVarInput.value.trim().replace(/[^a-zA-Z0-9_]/g, '') || 'data';
+    if (/^[0-9]/.test(varVal)) varVal = 'df_' + varVal;
+
+    // Auto-detect CSV vs Excel based on file extension
+    if (pathVal.toLowerCase().endsWith('.csv') && fileTypeSelect.value !== 'csv') {
+      fileTypeSelect.value = 'csv';
+    } else if ((pathVal.toLowerCase().endsWith('.xlsx') || pathVal.toLowerCase().endsWith('.xls')) && fileTypeSelect.value !== 'excel') {
+      fileTypeSelect.value = 'excel';
+    }
+
+    const readFunc = fileTypeSelect.value === 'csv' ? 'pd.read_csv' : 'pd.read_excel';
+
+    document.querySelectorAll('[data-var="path"]').forEach(el => el.textContent = pathVal);
+    document.querySelectorAll('[data-var="df"]').forEach(el => el.textContent = varVal);
+    document.querySelectorAll('[data-var="readfunc"]').forEach(el => el.textContent = readFunc);
+  }
+
+  filePathInput.addEventListener('input', syncVariables);
+  fileTypeSelect.addEventListener('change', syncVariables);
+  dfVarInput.addEventListener('input', syncVariables);
+
+  // =========================================================
+  // Copy Code Helper (with fallback for restricted iframes)
+  // =========================================================
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function copyCode(btn) {
+    const pre = btn.closest('.cmd-card, .module').querySelector('pre');
+    const text = pre ? pre.innerText : '';
+    if (!text) return;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast();
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  // Toggle inline interactive sandbox drawers
+  function toggleLab(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('open');
+  }
+
+  // Render an array of objects as an HTML mini-table
+  function renderTable(rows) {
+    if (!rows || rows.length === 0) return '<div style="color:#f43f5e;">Empty DataFrame (لا توجد صفوف مطابقة للشرط)</div>';
+    const cols = Object.keys(rows[0]);
+    let html = '<table class="mini-table"><thead><tr><th>Index</th>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+    rows.forEach((r, idx) => {
+      html += `<tr><td>${idx}</td>` + cols.map(c => `<td>${r[c] === null ? '<span style="color:#f43f5e;font-weight:bold;">NaN</span>' : r[c]}</td>`).join('') + '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+
+  // =========================================================
+  // Section Interactive Labs (Sec 2, 3, 4, 6, 7, 8, 10, 13)
+  // =========================================================
+  // Sec 2 Lab: Variables & print simulation
+  function runVarsLab() {
+    const code = document.getElementById('ed-sec2-1').value;
+    const out = document.getElementById('out-sec2-1');
+    try {
+      let logs = [];
+      const customPrint = (...args) => logs.push(args.join(' '));
+      const lines = code.split('\n').map(l => l.split('#')[0].trim()).filter(Boolean);
+      const env = {};
+      for (let line of lines) {
+        if (line.startsWith('print(') && line.endsWith(')')) {
+          const expr = line.slice(6, -1);
+          const fn = new Function(...Object.keys(env), `return (${expr});`);
+          customPrint(fn(...Object.values(env)));
+        } else if (line.includes('=')) {
+          const [k, v] = line.split('=').map(s => s.trim());
+          const fn = new Function(...Object.keys(env), `return (${v});`);
+          env[k] = fn(...Object.values(env));
+        }
+      }
+      out.textContent = logs.length ? logs.join('\n') : 'تم التنفيذ بنجاح (استخدم print() لإظهار النتيجة)';
+    } catch (e) {
+      out.textContent = 'SyntaxError / NameError: ' + e.message;
+    }
+  }
+
+  // Sec 3 Lab: If/Elif/Else simulation
+  function runIfLab() {
+    const d = Number(document.getElementById('testScore').value);
+    const city = document.getElementById('testCity').value.trim();
+    let grade = d > 90 ? 'A' : (d >= 80 ? 'B' : (d >= 50 ? 'C' : 'D'));
+    let msg = city === 'Alex' ? 'Welcome to Alex' : (city === 'Cairo' ? 'Welcome to Cairo' : 'Goodbye');
+    document.getElementById('out-sec3-1').textContent = `Score (${d}) -> Grade: ${grade}  |  City ('${city}') -> ${msg}`;
+  }
+
+  // Sec 4 Lab: String Indexing simulation
+  function runIdxLab() {
+    const s = document.getElementById('idxText').value;
+    const i = parseInt(document.getElementById('idxPos').value, 10);
+    const realIdx = i < 0 ? s.length + i : i;
+    const ch = (realIdx >= 0 && realIdx < s.length) ? `'${s[realIdx]}'` : 'IndexError: string index out of range';
+    document.getElementById('out-sec4-1').textContent = `len(s) = ${s.length}  |  s[${i}] = ${ch}  |  s.upper() = '${s.toUpperCase()}'`;
+  }
+
+  // Sec 6 Lab: Initial file inspection preview
+  document.getElementById('out-sec6-1').innerHTML = renderTable(rawSampleData.slice(0, 5));
+  document.getElementById('out-sec6-2').innerHTML = `<pre style="margin:0;color:#93c5fd;">&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 6 entries, 0 to 5
+Data columns (total 6 columns):
+ #   Column    Non-Null Count  Dtype
+---  ------    --------------  -----
+ 0   Date      6 non-null      object  --> (يحتاج تحويل via pd.to_datetime)
+ 1   City      6 non-null      object
+ 2   Region    6 non-null      object
+ 3   Product   6 non-null      object
+ 4   Price     6 non-null      int64
+ 5   Quantity  6 non-null      int64
+
+isnull().sum() -> 0 nulls | duplicated().sum() -> 0 duplicates</pre>`;
+
+  // Sec 7 Lab: Filtering simulation
+  function runFilterLab() {
+    const c = document.getElementById('filterCity').value;
+    const minP = Number(document.getElementById('filterMinPrice').value) || 0;
+    const res = rawSampleData.filter(r => (c === 'ALL' || r.City === c) && r.Price >= minP);
+    document.getElementById('out-sec7-1').innerHTML = renderTable(res);
+  }
+  runFilterLab();
+
+  // Sec 8 Lab: Cleaning Nulls (ffill vs fillna(0))
+  function runCleanLab(mode) {
+    let copy = dirtySampleData.map(r => ({...r}));
+    if (mode === 'ffill') {
+      for (let i = 1; i < copy.length; i++) {
+        if (copy[i].Region === null) copy[i].Region = copy[i-1].Region;
+        if (copy[i].Sales === null) copy[i].Sales = copy[i-1].Sales;
+      }
+    } else if (mode === 'zero') {
+      copy.forEach(r => {
+        if (r.Region === null) r.Region = 0;
+        if (r.Sales === null) r.Sales = 0;
+      });
+    }
+    document.getElementById('out-sec8-1').innerHTML = renderTable(copy);
+  }
+  runCleanLab('reset');
+
+  // Sec 10 Lab: GroupBy simulation
+  function runGroupLab() {
+    const col = document.getElementById('grpCol').value;
+    const map = {};
+    rawSampleData.forEach(r => {
+      const total = r.Price * r.Quantity;
+      if (!map[r[col]]) map[r[col]] = { [col]: r[col], Total_Sales: 0, Total_Qty: 0, Count: 0 };
+      map[r[col]].Total_Sales += total;
+      map[r[col]].Total_Qty += r.Quantity;
+      map[r[col]].Count += 1;
+    });
+    const rows = Object.values(map).map(m => ({
+      [col]: m[col],
+      Sum_Total: m.Total_Sales,
+      Mean_Total: Math.round(m.Total_Sales / m.Count),
+      Sum_Quantity: m.Total_Qty
+    }));
+    document.getElementById('out-sec10-1').innerHTML = renderTable(rows);
+  }
+  runGroupLab();
+
+  // Sec 13 Lab: Visual Bar Chart preview
+  function renderMasterChart() {
+    const regions = {};
+    rawSampleData.forEach(r => {
+      regions[r.Region] = (regions[r.Region] || 0) + (r.Price * r.Quantity);
+    });
+    const maxVal = Math.max(...Object.values(regions));
+    const container = document.getElementById('liveChartBox');
+    container.innerHTML = Object.entries(regions).map(([reg, val]) => {
+      const pct = Math.round((val / maxVal) * 100);
+      return `<div class="bar-row">
+        <div class="bar-label">${reg}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-val">${val.toLocaleString()}</div>
+      </div>`;
+    }).join('');
+  }
+  renderMasterChart();
+
+  // =========================================================
+  // Sidebar Live Search Filter
+  // =========================================================
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    document.querySelectorAll('.module').forEach(sec => {
+      const txt = sec.innerText.toLowerCase();
+      sec.style.display = (!q || txt.includes(q)) ? 'block' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
