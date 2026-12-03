@@ -3,59 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7faff">
 <meta name="description" content="Python Data Analysis — Interactive Step-by-Step Guide | Dr. Peter Ramsis">
 <title>Python Data Analysis — Interactive Step-by-Step Guide | Dr. Peter Ramsis</title>
+<!-- Shared Theme Controller (executes before first paint to prevent theme flash) -->
+<script src="../assets/theme.js"></script>
+<!-- Shared Global Design System -->
+<link rel="stylesheet" href="../assets/theme.css">
 <style>
   /* =========================================================
-     Python Interactive Study Guide Theme Variables
+     Python Interactive Study Guide Theme Mapping
+     Uses shared --hub-* tokens so Light and Dark modes stay unified
      ========================================================= */
   :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #273549;
-    --border: #334155;
-    --primary: #38bdf8;
-    --primary-dark: #0284c7;
-    --accent: #10b981;
-    --accent-soft: rgba(16, 185, 129, 0.14);
-    --warn: #f59e0b;
-    --warn-soft: rgba(245, 158, 11, 0.15);
-    --danger: #f43f5e;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --code-bg: #0b1120;
-    --var-highlight: #fde047;
-    --var-bg: rgba(253, 224, 71, 0.16);
+    --bg: var(--hub-bg);
+    --surface: var(--hub-surface);
+    --surface-2: var(--hub-surface-2);
+    --border: var(--hub-border);
+    --primary: var(--hub-primary);
+    --primary-dark: var(--hub-primary-strong);
+    --accent: var(--hub-accent);
+    --accent-soft: var(--hub-accent-soft);
+    --warn: var(--hub-warn);
+    --warn-soft: var(--hub-warn-soft);
+    --danger: var(--hub-danger);
+    --text: var(--hub-text);
+    --text-muted: var(--hub-muted);
+    --code-bg: var(--hub-code-bg);
+    --var-highlight: var(--hub-var-highlight);
+    --var-bg: var(--hub-var-bg);
   }
 
   * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    font-family: var(--hub-font-sans);
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
+    overflow-x: hidden;
   }
 
   /* =========================================================
-     Top Control Bar (Sticky) + Hub Navigation Links
+     Sticky Top Header + Headline Indicator + Find Tool + Live Controls
      ========================================================= */
-  .live-controls {
+  .py-topbar {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(15, 23, 42, 0.96);
+    background: var(--hub-header-bg);
     backdrop-filter: blur(10px);
-    border-bottom: 2px solid var(--primary-dark);
-    padding: 12px 18px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    border-bottom: 2px solid var(--primary);
+    box-shadow: var(--hub-shadow);
+  }
+  .py-topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .py-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .py-icon-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    min-width: 36px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .py-icon-btn:hover {
+    background: var(--hub-primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .py-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .live-controls {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 18px;
   }
   .controls-inner {
     max-width: 1280px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
     justify-content: space-between;
   }
@@ -63,122 +124,173 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 0.96rem;
     color: var(--primary);
   }
   .brand-badge {
-    background: var(--primary-dark);
-    color: #fff;
+    background: var(--hub-primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--hub-border-strong);
     padding: 2px 9px;
     border-radius: 6px;
-    font-size: 0.78rem;
-  }
-  /* Hub navigation links inside top sticky bar */
-  .hub-nav-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .hub-nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    text-decoration: none;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 7px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    transition: 0.15s;
-  }
-  .hub-nav-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: var(--surface-2);
+    font-size: 0.74rem;
   }
   .inputs-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
   }
   .field-box {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: var(--surface);
+    background: var(--surface-2);
     border: 1px solid var(--border);
     padding: 5px 10px;
     border-radius: 8px;
+    max-width: 100%;
   }
   .field-box label {
     font-size: 0.78rem;
     color: var(--text-muted);
     white-space: nowrap;
-    font-weight: 600;
+    font-weight: 700;
   }
   .field-box input, .field-box select {
     background: var(--code-bg);
-    border: 1px solid var(--primary-dark);
+    border: 1px solid var(--hub-border-strong);
     color: var(--var-highlight);
     padding: 4px 8px;
     border-radius: 5px;
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 0.85rem;
+    font-family: var(--hub-font-mono);
+    font-size: 0.84rem;
     font-weight: 700;
     direction: ltr;
+    max-width: 100%;
   }
-  .field-box input:focus {
-    outline: none;
+  .field-box input:focus, .field-box select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
     border-color: var(--var-highlight);
+  }
+  .path-input { width: 210px; }
+  .var-input { width: 85px; }
+
+  @media (max-width: 760px) {
+    .py-topbar-inner { padding: 7px 10px; gap: 6px; }
+    .brand-title .brand-badge { display: none; }
+    .live-controls { padding: 8px 12px; }
+    .inputs-group { width: 100%; }
+    .field-box {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+    .path-input, .var-input, .field-box select {
+      width: auto;
+      min-width: 0;
+      flex: 1;
+    }
   }
 
   /* =========================================================
-     Page Layout (Sidebar + Main Content)
+     Page Layout & Collapsible / Expandable Sidebar
      ========================================================= */
   .layout {
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 270px 1fr;
+    grid-template-columns: 280px 1fr;
     gap: 22px;
     padding: 22px 18px 60px;
   }
+  body.py-sidebar-collapsed .layout {
+    grid-template-columns: 1fr;
+  }
+  body.py-sidebar-collapsed .sidebar {
+    display: none;
+  }
+  .py-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(15, 23, 42, 0.55);
+  }
+  .py-sidebar-backdrop.open { display: block; }
+
   @media (max-width: 920px) {
-    .layout { grid-template-columns: 1fr; }
-    .sidebar { position: static !important; }
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 48px; }
+    .sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      bottom: 0;
+      inset-inline-start: 0;
+      z-index: 1100;
+      width: min(300px, 86vw);
+      max-height: 100vh;
+      overflow-y: auto;
+      border-radius: 0 !important;
+      transform: translateX(105%);
+      transition: transform 0.22s ease;
+    }
+    html[dir="ltr"] .sidebar {
+      transform: translateX(-105%);
+    }
+    .sidebar.open {
+      transform: translateX(0) !important;
+    }
+    body.py-sidebar-collapsed .sidebar {
+      display: block;
+    }
   }
 
   /* Sidebar */
   .sidebar {
     position: sticky;
-    top: 86px;
+    top: 96px;
     align-self: start;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px;
+    padding: 12px;
+    box-shadow: var(--hub-shadow);
   }
-  .sidebar h3 {
-    margin: 0 0 10px;
-    font-size: 0.92rem;
-    color: var(--primary);
+  .sidebar-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
+    margin-bottom: 10px;
   }
+  .sidebar h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--primary);
+  }
+  #mainContent {
+    font-size: calc(1rem * var(--hub-font-scale, 1));
+    min-width: 0;
+  }
+
+  .sidebar .nav-list { margin-top: 4px; }
   .search-box {
     width: 100%;
-    padding: 7px 10px;
+    padding: 8px 10px;
     border-radius: 7px;
     border: 1px solid var(--border);
-    background: var(--code-bg);
+    background: var(--surface-2);
     color: var(--text);
     margin-bottom: 10px;
     font-size: 0.85rem;
+  }
+  .search-box:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
   }
   .nav-list {
     list-style: none;
@@ -202,9 +314,10 @@
     transition: 0.15s;
   }
   .nav-list a:hover, .nav-list a.active {
-    background: var(--surface-2);
+    background: var(--hub-primary-soft);
     color: var(--primary);
     font-weight: 700;
+    border-inline-start: 3px solid var(--primary);
   }
   .step-num {
     background: var(--surface-2);
@@ -223,21 +336,27 @@
 
   /* Main Content Hero */
   .hero {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    border: 1px solid var(--primary-dark);
+    background: linear-gradient(135deg, var(--hub-primary-soft) 0%, var(--surface) 100%);
+    border: 1px solid var(--hub-border-strong);
     border-radius: 14px;
     padding: 22px;
     margin-bottom: 22px;
+    box-shadow: var(--hub-shadow);
   }
   .hero h1 {
     margin: 0 0 8px;
     font-size: 1.55rem;
-    color: #fff;
+    color: var(--text);
   }
   .hero p {
     margin: 0 0 12px;
-    color: var(--text-muted);
+    color: var(--hub-text-soft);
     font-size: 0.95rem;
+  }
+  .hero-tip {
+    font-size: 0.84rem;
+    color: var(--warn);
+    font-weight: 600;
   }
   .author-tag {
     display: inline-block;
@@ -258,6 +377,8 @@
     padding: 20px;
     margin-bottom: 24px;
     scroll-margin-top: 90px;
+    box-shadow: var(--hub-shadow);
+    min-width: 0;
   }
   .module-header {
     display: flex;
@@ -278,9 +399,9 @@
     gap: 10px;
   }
   .stage-pill {
-    background: rgba(56, 189, 248, 0.15);
+    background: var(--hub-primary-soft);
     color: var(--primary);
-    border: 1px solid var(--primary-dark);
+    border: 1px solid var(--hub-border-strong);
     padding: 2px 10px;
     border-radius: 999px;
     font-size: 0.76rem;
@@ -294,6 +415,7 @@
     border-radius: 10px;
     padding: 15px;
     margin-bottom: 16px;
+    min-width: 0;
   }
   .cmd-top {
     display: flex;
@@ -306,7 +428,7 @@
   .cmd-name {
     font-weight: 800;
     font-size: 1rem;
-    color: #fff;
+    color: var(--text);
   }
   .cmd-purpose {
     font-size: 0.82rem;
@@ -318,27 +440,35 @@
   }
   .cmd-desc {
     font-size: 0.9rem;
-    color: #e2e8f0;
+    color: var(--hub-text-soft);
     margin: 0 0 10px;
   }
+  .cmd-desc code, .note-box code, .mini-table code {
+    background: var(--hub-primary-soft);
+    color: var(--primary);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: var(--hub-font-mono);
+    font-size: 0.86em;
+  }
 
-  /* Code Box */
+  /* Code Box (Preserved high-contrast dark terminal styling in both themes) */
   .code-wrapper {
     position: relative;
     background: var(--code-bg);
-    border: 1px solid #334155;
+    border: 1px solid var(--hub-code-border);
     border-radius: 8px;
     padding: 12px 14px;
     direction: ltr;
     text-align: left;
-    font-family: "Consolas", "Fira Code", "Courier New", monospace;
+    font-family: var(--hub-font-mono);
     font-size: 0.9rem;
     overflow-x: auto;
     margin-bottom: 10px;
   }
   .code-wrapper pre {
     margin: 0;
-    color: #e2e8f0;
+    color: var(--hub-code-text);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -360,8 +490,8 @@
     cursor: pointer;
     border: none;
     border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 0.8rem;
+    padding: 6px 12px;
+    font-size: 0.82rem;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -369,15 +499,15 @@
     transition: 0.15s;
   }
   .btn-copy {
-    background: var(--primary-dark);
-    color: #fff;
+    background: #0284c7;
+    color: #ffffff;
   }
-  .btn-copy:hover { background: var(--primary); color: #0f172a; }
+  .btn-copy:hover { background: #38bdf8; color: #0f172a; }
   .btn-try {
-    background: var(--accent);
-    color: #064e3b;
+    background: #10b981;
+    color: #052e22;
   }
-  .btn-try:hover { filter: brightness(1.1); }
+  .btn-try:hover { filter: brightness(1.08); }
 
   /* Golden Tips / Warnings */
   .note-box {
@@ -385,29 +515,32 @@
     border-right: 4px solid var(--warn);
     padding: 9px 12px;
     border-radius: 6px;
-    font-size: 0.85rem;
-    color: #fef3c7;
+    font-size: 0.86rem;
+    color: var(--text);
     margin-top: 8px;
   }
   .note-box strong { color: var(--warn); }
 
-  /* Interactive Sandbox Drawer / Inline Lab */
+  /* Interactive Sandbox Drawer / Inline Lab (Terminal-style dark panel) */
   .sandbox-panel {
     background: #0b1120;
-    border: 1px solid var(--accent);
+    border: 1px solid #10b981;
     border-radius: 10px;
     padding: 14px;
     margin-top: 10px;
     display: none;
+    color: #f1f5f9;
   }
   .sandbox-panel.open { display: block; }
   .sandbox-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 8px;
     font-size: 0.85rem;
-    color: var(--accent);
+    color: #34d399;
     font-weight: 700;
   }
   .sandbox-editor {
@@ -418,7 +551,7 @@
     border: 1px solid #374151;
     border-radius: 6px;
     padding: 8px 10px;
-    font-family: "Consolas", monospace;
+    font-family: var(--hub-font-mono);
     font-size: 0.88rem;
     direction: ltr;
     text-align: left;
@@ -431,33 +564,51 @@
     padding: 10px;
     direction: ltr;
     text-align: left;
-    font-family: "Consolas", monospace;
+    font-family: var(--hub-font-mono);
     font-size: 0.82rem;
     color: #a7f3d0;
     overflow-x: auto;
+    white-space: pre-wrap;
   }
 
-  /* Tables inside output & guide */
+  /* Tables inside guide vs inside dark sandbox */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
   table.mini-table {
     width: 100%;
     border-collapse: collapse;
     margin: 8px 0;
-    font-size: 0.82rem;
+    font-size: 0.83rem;
   }
   table.mini-table th, table.mini-table td {
-    border: 1px solid #334155;
-    padding: 6px 8px;
+    border: 1px solid var(--border);
+    padding: 7px 9px;
     text-align: left;
+    color: var(--hub-text-soft);
   }
   table.mini-table th {
-    background: #1e293b;
+    background: var(--surface);
     color: var(--primary);
+    font-weight: 700;
   }
-  table.mini-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  table.mini-table tr:nth-child(even) { background: rgba(127, 156, 204, 0.06); }
+
+  /* Keep tables inside dark sandbox output readable in both themes */
+  .sandbox-output table.mini-table th,
+  .sandbox-output table.mini-table td {
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  .sandbox-output table.mini-table th {
+    background: #1e293b;
+    color: #38bdf8;
+  }
 
   /* Full Workflow Master Pipeline */
   .pipeline-box {
-    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(56,189,248,0.12));
+    background: linear-gradient(135deg, var(--accent-soft), var(--hub-primary-soft));
     border: 1px solid var(--accent);
     border-radius: 12px;
     padding: 16px;
@@ -482,6 +633,11 @@
   .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.4s; }
   .bar-val { width: 70px; text-align: right; color: #fde047; font-weight: 700; }
 
+  .sec13-intro {
+    font-size: 0.92rem;
+    color: var(--hub-text-soft);
+  }
+
   /* Guide Footer (with version badge) */
   .guide-footer {
     background: var(--surface);
@@ -496,30 +652,32 @@
     gap: 12px;
     font-size: 0.84rem;
     color: var(--text-muted);
+    box-shadow: var(--hub-shadow);
   }
   .guide-footer strong { color: var(--text); }
-  .version-pill {
-    background: rgba(56, 189, 248, 0.14);
-    color: var(--primary);
-    border: 1px solid var(--primary-dark);
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-family: "Consolas", monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
+
+  .search-empty {
+    display: none;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 18px;
   }
 
   .toast {
     position: fixed;
     bottom: 20px;
     left: 20px;
-    background: var(--accent);
+    background: #10b981;
     color: #022c22;
     padding: 9px 16px;
     border-radius: 8px;
     font-weight: 800;
     font-size: 0.85rem;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     opacity: 0;
     transform: translateY(15px);
     transition: 0.25s;
@@ -532,22 +690,87 @@
 <body>
 
 <!-- =========================================================
-     STICKY INTERACTIVE CONTROLS + HUB NAVIGATION
+     STICKY TOPBAR (Menu, Main Menu Switcher, Find Tool, Unified Settings, Headline Indicator)
      ========================================================= -->
+<header class="py-topbar">
+  <div class="py-topbar-inner">
+    <div class="py-brand-group">
+      <button type="button" class="py-icon-btn" id="pyMenuToggle" aria-controls="pySidebar" aria-expanded="true" title="إظهار أو إخفاء القائمة الجانبية">☰</button>
+      <div class="hub-main-menu" data-main-menu>
+        <button type="button" class="hub-menu-btn" data-menu-trigger aria-haspopup="true" aria-expanded="false">
+          <span aria-hidden="true">⌂</span>
+          <span class="hub-menu-label" data-ar="القائمة الرئيسية" data-en="Main Menu">القائمة الرئيسية</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="hub-menu-dropdown" role="menu" hidden>
+          <a role="menuitem" href="../" data-ar="🏠 الرئيسية · Home" data-en="🏠 Home">🏠 الرئيسية · Home</a>
+          <a role="menuitem" href="../tableau/" data-ar="📊 دليل Tableau" data-en="📊 Tableau Guide">📊 دليل Tableau</a>
+          <a role="menuitem" href="./" class="is-current" data-ar="🐍 دليل Python (الحالي)" data-en="🐍 Python Guide (Active)">🐍 دليل Python (الحالي)</a>
+        </div>
+      </div>
+      <div class="brand-title">
+        <span>🐍 Python Data Analysis</span>
+        <span class="brand-badge">13 وحدة</span>
+      </div>
+    </div>
+
+    <div class="py-toolbar-actions">
+      <button type="button" class="py-icon-btn" id="pyFindToggle" aria-expanded="false" aria-controls="pyFindBar" title="بحث في الصفحة (Ctrl+K)">🔍 <span class="hub-hide-sm" data-ar="بحث" data-en="Find">بحث</span></button>
+      <button class="hub-theme-toggle" type="button" data-theme-toggle aria-label="تبديل المظهر"></button>
+      <button type="button" class="py-icon-btn" id="pySettingsToggle" aria-expanded="false" aria-controls="pySettingsPopover" title="الإعدادات">⚙ <span class="hub-hide-sm" data-ar="الإعدادات" data-en="Settings">الإعدادات</span></button>
+    </div>
+  </div>
+
+  <!-- Unified Settings Popover (Font Size + Theme + Language) -->
+  <div class="hub-settings-popover" id="pySettingsPopover" role="group" aria-label="إعدادات القراءة">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:0.95rem;">
+      <span data-ar="⚙ الإعدادات الموحدة" data-en="⚙ Reading Settings">⚙ الإعدادات الموحدة</span>
+      <span style="font-size:0.74rem;color:var(--text-muted);" data-ar="تُحفظ لكل الصفحات" data-en="Synced across hub">تُحفظ لكل الصفحات</span>
+    </div>
+    <div style="margin-top:10px;font-size:0.83rem;font-weight:700;" data-ar="حجم الخط / Font Size" data-en="Font Size">حجم الخط / Font Size</div>
+    <div class="hub-size-controls">
+      <button type="button" data-font-dec aria-label="تصغير الخط">A−</button>
+      <span data-font-value>100%</span>
+      <button type="button" data-font-inc aria-label="تكبير الخط">A+</button>
+      <button type="button" data-font-reset aria-label="إعادة الضبط" style="font-size:0.75rem;" data-ar="إعادة" data-en="Reset">إعادة</button>
+    </div>
+    <div class="hub-settings-row">
+      <span data-ar="المظهر / Theme" data-en="Theme">المظهر / Theme</span>
+      <button class="hub-theme-toggle" type="button" data-theme-toggle aria-label="تبديل المظهر"></button>
+    </div>
+    <div class="hub-settings-row">
+      <span data-ar="اللغة / Language" data-en="Language">اللغة / Language</span>
+      <button class="py-icon-btn" id="pyLangToggle" type="button" data-lang-toggle>English</button>
+    </div>
+    <div style="margin-top:10px;font-size:0.74rem;color:var(--text-muted);" data-theme-status>☀️ الوضع الفاتح مفعّل</div>
+  </div>
+
+  <!-- Find Tool Bar -->
+  <div class="hub-find-bar" id="pyFindBar">
+    <div class="hub-find-inner">
+      <input type="search" id="pyFindInput" class="hub-find-input" autocomplete="off" placeholder="ابحث داخل شرح وأكواد Python... (Enter للتالي)" aria-label="Find in Python guide">
+      <span class="hub-find-count" id="pyFindCount"></span>
+      <button type="button" class="hub-find-btn" id="pyFindPrev" title="النتيجة السابقة (Shift+Enter)" aria-label="Previous match">↑</button>
+      <button type="button" class="hub-find-btn" id="pyFindNext" title="النتيجة التالية (Enter)" aria-label="Next match">↓</button>
+      <button type="button" class="hub-find-btn" id="pyFindClear" title="مسح وإغلاق (Esc)" aria-label="Clear and close find">✕</button>
+    </div>
+  </div>
+
+  <!-- Live Headline Indicator During Scrolling -->
+  <div class="hub-headline-bar" id="pyHeadlineBar">
+    <span class="hub-headline-label" id="pyHeadlineText">📍 1. بيئة العمل (Anaconda &amp; Jupyter)</span>
+    <span class="hub-headline-pct" id="pyHeadlinePct">0%</span>
+    <div class="hub-progress-track"><div class="hub-progress-fill" id="pyProgressFill"></div></div>
+  </div>
+</header>
+
+<!-- Live Code Variable Controls (File Path, File Type, Variable Name) -->
 <div class="live-controls">
   <div class="controls-inner">
-    <div class="brand-title">
-      <div class="hub-nav-links">
-        <a class="hub-nav-btn" href="../" title="العودة للرئيسية">🏠 الرئيسية</a>
-        <a class="hub-nav-btn" href="../tableau/" title="الانتقال لدليل Tableau">📊 Tableau</a>
-      </div>
-      <span>🐍 Python Data Analysis Interactive Guide</span>
-      <span class="brand-badge">من البداية للاحتراف</span>
-    </div>
-    <div class="inputs-group">
+    <div class="inputs-group" style="width:100%;justify-content:space-between;">
       <div class="field-box" title="اكتب اسم الملف أو المسار هنا وسيتم تحديثه تلقائياً في كل أكواد القراءة">
         <label for="filePathInput">📂 مسار/اسم الملف (File Path):</label>
-        <input type="text" id="filePathInput" value="C:\Data\Sales_2026.xlsx" style="width: 210px;">
+        <input type="text" id="filePathInput" class="path-input" value="C:\Data\Sales_2026.xlsx">
       </div>
       <div class="field-box" title="نوع الملف (Excel أو CSV)">
         <label for="fileTypeSelect">📄 النوع:</label>
@@ -558,19 +781,29 @@
       </div>
       <div class="field-box" title="اسم المتغير الخاص بالجدول (DataFrame Variable) - يسمع في كل المعادلات!">
         <label for="dfVarInput">🏷️ اسم الجدول (Variable):</label>
-        <input type="text" id="dfVarInput" value="data" style="width: 85px;">
+        <input type="text" id="dfVarInput" class="var-input" value="data">
       </div>
     </div>
   </div>
 </div>
 
+<div class="py-sidebar-backdrop" id="pyBackdrop"></div>
+
 <div class="layout">
   <!-- =========================================================
-       SIDEBAR NAVIGATION (13 Curriculum Modules)
+       COLLAPSIBLE SIDEBAR NAVIGATION (Main Menu + 13 Curriculum Modules)
        ========================================================= -->
-  <aside class="sidebar">
-    <h3>🗺️ خريطة المنهج بالترتيب</h3>
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث عن أمر (مثل: groupby, merge, fillna)...">
+  <aside class="sidebar" id="pySidebar">
+    <div class="sidebar-head-row">
+      <h3>🗺️ خريطة المنهج بالترتيب</h3>
+      <button type="button" class="py-icon-btn" id="pySidebarClose" style="min-width:30px;min-height:30px;padding:2px 7px;" title="طي القائمة الجانبية" aria-label="إغلاق القائمة الجانبية">✕</button>
+    </div>
+    <div class="hub-sidebar-navblock" aria-label="Main Menu">
+      <a href="../">🏠 الرئيسية</a>
+      <a href="../tableau/">📊 Tableau</a>
+      <a href="./" class="is-current">🐍 Python</a>
+    </div>
+    <input type="text" id="searchInput" class="search-box" style="margin-top:8px;" placeholder="🔍 تصفية الدروس (مثل: groupby, merge)..." aria-label="تصفية الدروس">
     <ul class="nav-list" id="navList">
       <li><a href="#sec1"><span class="step-num">1</span> بيئة العمل (Anaconda &amp; Jupyter)</a></li>
       <li><a href="#sec2"><span class="step-num">2</span> المتغيرات وأنواع البيانات (Basics)</a></li>
@@ -597,9 +830,10 @@
       <p>مرتب خطوة بخطوة من فتح برنامج Jupyter Notebook، مروراً بأساسيات البرمجة، واستيراد ملفات Excel/CSV، وتنظيف البيانات، وحتى بناء الجداول المحورية والرسوم البيانية المركبة.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
         <span class="author-tag">Summary By: Dr. Peter Ramsis</span>
-        <span style="font-size:0.82rem; color:var(--var-highlight);">💡 غيّر <b>اسم الملف</b> أو <b>اسم المتغير (data)</b> من الشريط العلوي وسيتم تحديث جميع الأكواد فوراً!</span>
+        <span class="hero-tip">💡 غيّر <b>اسم الملف</b> أو <b>اسم المتغير (data)</b> من الشريط العلوي وسيتم تحديث جميع الأكواد فوراً!</span>
       </div>
     </div>
+    <div id="searchEmpty" class="search-empty">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل <code>groupby</code> أو <code>merge</code>.</div>
 
     <!-- SECTION 1: Anaconda & Jupyter Setup -->
     <section class="module" id="sec1">
@@ -1437,7 +1671,7 @@ x.plot(y='Quantity', kind='line', secondary_y=True, ax=s, color='r')</pre>
         <h2 class="module-title"><span class="step-num">13</span> المختبر الشامل: رحلة التحليل الكاملة من فتح الملف للرسم البياني</h2>
         <span class="stage-pill">تطبيق عملي متكامل</span>
       </div>
-      <p style="font-size:0.9rem; color:#cbd5e1;">
+      <p class="sec13-intro">
         هذا الكود يجمع كل خطوات الدفتر بالترتيب في قالب جاهز للنسخ والتشغيل فوراً في Jupyter Notebook، ومربوط باسم الملف واسم الجدول الذي كتبته في الأعلى:
       </p>
       <div class="code-wrapper">
@@ -1481,16 +1715,14 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
     </section>
 
     <!-- =========================================================
-         FOOTER (Includes Version Number 1.0.001)
+         FOOTER (Includes Version Number 1.0.004)
          ========================================================= -->
     <footer class="guide-footer">
       <div>
         <strong>Dr. Peter Ramsis</strong> · Python Data Analysis Interactive Guide
       </div>
-      <div class="hub-nav-links">
-        <a class="hub-nav-btn" href="../">🏠 الرئيسية</a>
-        <a class="hub-nav-btn" href="../tableau/">📊 دليل Tableau</a>
-        <span class="version-pill">v1.0.001</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="hub-version-badge">v1.0.004</span>
       </div>
     </footer>
 
@@ -1504,53 +1736,98 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
   // Sample Realistic Datasets for Interactive Simulations
   // =========================================================
   const rawSampleData = [
-    { Date: '2026-01-05', City: 'Alex',  Region: 'North', Product: 'Laptop',  Price: 1200, Quantity: 3 },
-    { Date: '2026-01-12', City: 'Cairo', Region: 'Central', Product: 'Phone', Price: 600,  Quantity: 5 },
-    { Date: '2026-01-18', City: 'Giza',  Region: 'Central', Product: 'Tablet',Price: 450,  Quantity: 4 },
-    { Date: '2026-02-02', City: 'Alex',  Region: 'North', Product: 'Phone',   Price: 600,  Quantity: 6 },
-    { Date: '2026-02-14', City: 'Giza',  Region: 'Central', Product: 'Laptop',Price: 1200, Quantity: 2 },
-    { Date: '2026-02-20', City: 'Mansoura', Region: 'Delta', Product: 'Monitor', Price: 350, Quantity: 7 }
+    { Date: '2026-01-05', City: 'Alex',     Region: 'North',   Product: 'Laptop',  Price: 1200, Quantity: 3 },
+    { Date: '2026-01-12', City: 'Cairo',    Region: 'Central', Product: 'Phone',   Price: 600,  Quantity: 5 },
+    { Date: '2026-01-18', City: 'Giza',     Region: 'Central', Product: 'Tablet',  Price: 450,  Quantity: 4 },
+    { Date: '2026-02-02', City: 'Alex',     Region: 'North',   Product: 'Phone',   Price: 600,  Quantity: 6 },
+    { Date: '2026-02-14', City: 'Giza',     Region: 'Central', Product: 'Laptop',  Price: 1200, Quantity: 2 },
+    { Date: '2026-02-20', City: 'Mansoura', Region: 'Delta',   Product: 'Monitor', Price: 350,  Quantity: 7 }
   ];
 
   const dirtySampleData = [
-    { Region: 'North', City: 'Alex', Sales: 3600 },
-    { Region: null,    City: 'Alex', Sales: 2400 },
+    { Region: 'North',   City: 'Alex',  Sales: 3600 },
+    { Region: null,      City: 'Alex',  Sales: 2400 },
     { Region: 'Central', City: 'Cairo', Sales: null },
-    { Region: null,    City: 'Giza', Sales: 1800 }
+    { Region: null,      City: 'Giza',  Sales: 1800 }
   ];
 
   // =========================================================
-  // Live Variable Synchronization (File Path, Type, Variable)
+  // Bidirectional File Path, File Type & Variable Synchronization
   // =========================================================
   const filePathInput = document.getElementById('filePathInput');
   const fileTypeSelect = document.getElementById('fileTypeSelect');
   const dfVarInput = document.getElementById('dfVarInput');
 
-  function syncVariables() {
-    let pathVal = filePathInput.value.trim() || 'C:\\Data\\Sales_2026.xlsx';
+  function getSanitizedVarName() {
     let varVal = dfVarInput.value.trim().replace(/[^a-zA-Z0-9_]/g, '') || 'data';
     if (/^[0-9]/.test(varVal)) varVal = 'df_' + varVal;
+    return varVal;
+  }
 
-    // Auto-detect CSV vs Excel based on file extension
-    if (pathVal.toLowerCase().endsWith('.csv') && fileTypeSelect.value !== 'csv') {
+  /**
+   * Replace trailing .xlsx/.xls/.csv extension while preserving directory and filename.
+   */
+  function replaceFileExtension(rawPath, targetType) {
+    const ext = targetType === 'csv' ? '.csv' : '.xlsx';
+    const trimmed = (rawPath || '').trim();
+    if (!trimmed) return 'C:\\Data\\Sales_2026' + ext;
+
+    const lastSlash = Math.max(trimmed.lastIndexOf('\\'), trimmed.lastIndexOf('/'));
+    const dir = lastSlash >= 0 ? trimmed.slice(0, lastSlash + 1) : '';
+    const file = lastSlash >= 0 ? trimmed.slice(lastSlash + 1) : trimmed;
+
+    if (!file) return dir + 'Sales_2026' + ext;
+    if (/\.(xlsx|xls|csv)$/i.test(file)) {
+      return dir + file.replace(/\.(xlsx|xls|csv)$/i, ext);
+    }
+    return dir + file.replace(/\.+$/, '') + ext;
+  }
+
+  function applySyncedState(pathVal, fileType) {
+    const readFunc = fileType === 'csv' ? 'pd.read_csv' : 'pd.read_excel';
+    const varVal = getSanitizedVarName();
+
+    document.querySelectorAll('[data-var="path"]').forEach(el => { el.textContent = pathVal; });
+    document.querySelectorAll('[data-var="df"]').forEach(el => { el.textContent = varVal; });
+    document.querySelectorAll('[data-var="readfunc"]').forEach(el => { el.textContent = readFunc; });
+  }
+
+  function handleFilePathEdit() {
+    const raw = filePathInput.value.trim();
+    const lower = raw.toLowerCase();
+
+    if (lower.endsWith('.csv')) {
       fileTypeSelect.value = 'csv';
-    } else if ((pathVal.toLowerCase().endsWith('.xlsx') || pathVal.toLowerCase().endsWith('.xls')) && fileTypeSelect.value !== 'excel') {
+    } else if (lower.endsWith('.xlsx') || lower.endsWith('.xls')) {
       fileTypeSelect.value = 'excel';
     }
 
-    const readFunc = fileTypeSelect.value === 'csv' ? 'pd.read_csv' : 'pd.read_excel';
-
-    document.querySelectorAll('[data-var="path"]').forEach(el => el.textContent = pathVal);
-    document.querySelectorAll('[data-var="df"]').forEach(el => el.textContent = varVal);
-    document.querySelectorAll('[data-var="readfunc"]').forEach(el => el.textContent = readFunc);
+    const activeType = fileTypeSelect.value;
+    const displayPath = raw || (activeType === 'csv' ? 'C:\\Data\\Sales_2026.csv' : 'C:\\Data\\Sales_2026.xlsx');
+    applySyncedState(displayPath, activeType);
   }
 
-  filePathInput.addEventListener('input', syncVariables);
-  fileTypeSelect.addEventListener('change', syncVariables);
-  dfVarInput.addEventListener('input', syncVariables);
+  function handleFileTypeChange() {
+    const targetType = fileTypeSelect.value === 'csv' ? 'csv' : 'excel';
+    const updatedPath = replaceFileExtension(filePathInput.value, targetType);
+    filePathInput.value = updatedPath;
+    applySyncedState(updatedPath, targetType);
+  }
+
+  function handleVarEdit() {
+    const raw = filePathInput.value.trim();
+    const activeType = fileTypeSelect.value === 'csv' ? 'csv' : 'excel';
+    const displayPath = raw || (activeType === 'csv' ? 'C:\\Data\\Sales_2026.csv' : 'C:\\Data\\Sales_2026.xlsx');
+    applySyncedState(displayPath, activeType);
+  }
+
+  filePathInput.addEventListener('input', handleFilePathEdit);
+  fileTypeSelect.addEventListener('change', handleFileTypeChange);
+  dfVarInput.addEventListener('input', handleVarEdit);
+  handleFilePathEdit();
 
   // =========================================================
-  // Copy Code Helper (with fallback for restricted iframes)
+  // Copy Code Helper (delegates to shared HubTheme.copyText)
   // =========================================================
   function showToast() {
     const toast = document.getElementById('toast');
@@ -1563,25 +1840,10 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
     const text = pre ? pre.innerText : '';
     if (!text) return;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
-    } else {
-      fallbackCopy(text);
-    }
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      showToast();
-    } finally {
-      document.body.removeChild(ta);
+    if (window.HubTheme && typeof window.HubTheme.copyText === 'function') {
+      window.HubTheme.copyText(text).then(showToast).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showToast).catch(() => {});
     }
   }
 
@@ -1591,39 +1853,345 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
     if (el) el.classList.toggle('open');
   }
 
+  // Escape HTML entities before inserting table strings
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   // Render an array of objects as an HTML mini-table
   function renderTable(rows) {
     if (!rows || rows.length === 0) return '<div style="color:#f43f5e;">Empty DataFrame (لا توجد صفوف مطابقة للشرط)</div>';
     const cols = Object.keys(rows[0]);
-    let html = '<table class="mini-table"><thead><tr><th>Index</th>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+    let html = '<table class="mini-table"><thead><tr><th>Index</th>' + cols.map(c => `<th>${escapeHtml(c)}</th>`).join('') + '</tr></thead><tbody>';
     rows.forEach((r, idx) => {
-      html += `<tr><td>${idx}</td>` + cols.map(c => `<td>${r[c] === null ? '<span style="color:#f43f5e;font-weight:bold;">NaN</span>' : r[c]}</td>`).join('') + '</tr>';
+      html += `<tr><td>${idx}</td>` + cols.map(c => `<td>${r[c] === null ? '<span style="color:#f43f5e;font-weight:bold;">NaN</span>' : escapeHtml(r[c])}</td>`).join('') + '</tr>';
     });
     html += '</tbody></table>';
     return html;
   }
 
   // =========================================================
+  // Safe Python-Subset Expression Evaluator (No eval / No new Function)
+  // =========================================================
+  const FORBIDDEN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function stripInlineComment(line) {
+    let quote = null;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (quote) {
+        if (ch === '\\') { i++; continue; }
+        if (ch === quote) quote = null;
+      } else {
+        if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === '#') return line.slice(0, i).trim();
+      }
+    }
+    return line.trim();
+  }
+
+  function tokenizeExpr(src) {
+    const tokens = [];
+    let i = 0;
+    while (i < src.length) {
+      const ch = src[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '"' || ch === "'") {
+        const quote = ch;
+        let val = '';
+        i++;
+        let closed = false;
+        while (i < src.length) {
+          if (src[i] === '\\' && i + 1 < src.length) {
+            const next = src[i + 1];
+            val += next === 'n' ? '\n' : next === 't' ? '\t' : next;
+            i += 2;
+          } else if (src[i] === quote) {
+            closed = true;
+            i++;
+            break;
+          } else {
+            val += src[i++];
+          }
+        }
+        if (!closed) throw new Error('Unterminated string literal');
+        tokens.push({ type: 'string', value: val });
+        continue;
+      }
+      if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+        const m = src.slice(i).match(/^(?:\d+\.?\d*|\.\d+)/);
+        tokens.push({ type: 'number', value: Number(m[0]) });
+        i += m[0].length;
+        continue;
+      }
+      if (/[a-zA-Z_]/.test(ch)) {
+        const m = src.slice(i).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
+        tokens.push({ type: 'ident', value: m[0] });
+        i += m[0].length;
+        continue;
+      }
+      const two = src.slice(i, i + 2);
+      if (['**', '//', '==', '!=', '>=', '<='].includes(two)) {
+        tokens.push({ type: 'op', value: two });
+        i += 2;
+        continue;
+      }
+      if ('+-*/%()<>.,'.includes(ch)) {
+        tokens.push({ type: ch === '(' || ch === ')' || ch === ',' ? ch : 'op', value: ch });
+        i++;
+        continue;
+      }
+      throw new Error(`Unexpected character '${ch}'`);
+    }
+    return tokens;
+  }
+
+  function evalSafeExpr(src, env) {
+    const tokens = tokenizeExpr(src);
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const consume = () => tokens[pos++];
+
+    function parseOr() {
+      let left = parseAnd();
+      while (peek() && peek().type === 'ident' && peek().value === 'or') {
+        consume();
+        const right = parseAnd();
+        left = Boolean(left) || Boolean(right);
+      }
+      return left;
+    }
+
+    function parseAnd() {
+      let left = parseNot();
+      while (peek() && peek().type === 'ident' && peek().value === 'and') {
+        consume();
+        const right = parseNot();
+        left = Boolean(left) && Boolean(right);
+      }
+      return left;
+    }
+
+    function parseNot() {
+      if (peek() && peek().type === 'ident' && peek().value === 'not') {
+        consume();
+        return !parseNot();
+      }
+      return parseCompare();
+    }
+
+    function parseCompare() {
+      let left = parseAdd();
+      const ops = new Set(['==', '!=', '<', '<=', '>', '>=']);
+      while (peek() && peek().type === 'op' && ops.has(peek().value)) {
+        const op = consume().value;
+        const right = parseAdd();
+        if (op === '==') left = left === right;
+        else if (op === '!=') left = left !== right;
+        else if (op === '<') left = left < right;
+        else if (op === '<=') left = left <= right;
+        else if (op === '>') left = left > right;
+        else if (op === '>=') left = left >= right;
+      }
+      return left;
+    }
+
+    function parseAdd() {
+      let left = parseMul();
+      while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = consume().value;
+        const right = parseMul();
+        if (op === '+') left = left + right;
+        else left = left - right;
+      }
+      return left;
+    }
+
+    function parseMul() {
+      let left = parseUnary();
+      while (peek() && peek().type === 'op' && ['*', '/', '//', '%'].includes(peek().value)) {
+        const op = consume().value;
+        const right = parseUnary();
+        if (op === '*') left = left * right;
+        else if (op === '/') {
+          if (right === 0) throw new Error('division by zero');
+          left = left / right;
+        } else if (op === '//') {
+          if (right === 0) throw new Error('integer division or modulo by zero');
+          left = Math.floor(left / right);
+        } else {
+          if (right === 0) throw new Error('modulo by zero');
+          left = left % right;
+        }
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = consume().value;
+        const val = parseUnary();
+        return op === '-' ? -Number(val) : Number(val);
+      }
+      return parsePow();
+    }
+
+    function parsePow() {
+      const base = parsePrimary();
+      if (peek() && peek().type === 'op' && peek().value === '**') {
+        consume();
+        return Math.pow(Number(base), Number(parseUnary()));
+      }
+      return base;
+    }
+
+    function parsePrimary() {
+      const tok = peek();
+      if (!tok) throw new Error('Unexpected end of expression');
+      if (tok.type === 'number' || tok.type === 'string') {
+        consume();
+        return tok.value;
+      }
+      if (tok.type === '(') {
+        consume();
+        const val = parseOr();
+        if (!peek() || peek().type !== ')') throw new Error('Missing closing parenthesis');
+        consume();
+        return val;
+      }
+      if (tok.type === 'ident') {
+        consume();
+        const name = tok.value;
+        if (name === 'True' || name === 'true') return true;
+        if (name === 'False' || name === 'false') return false;
+        if (peek() && peek().type === '(') {
+          consume();
+          const args = [];
+          if (!peek() || peek().type !== ')') {
+            args.push(parseOr());
+            while (peek() && peek().type === ',') {
+              consume();
+              args.push(parseOr());
+            }
+          }
+          if (!peek() || peek().type !== ')') throw new Error('Missing closing parenthesis in call');
+          consume();
+          if (name === 'len') {
+            if (args.length !== 1) throw new Error('len() takes exactly one argument');
+            return String(args[0]).length;
+          }
+          if (name === 'type') {
+            if (args.length !== 1) throw new Error('type() takes exactly one argument');
+            const v = args[0];
+            if (typeof v === 'boolean') return "<class 'bool'>";
+            if (typeof v === 'number') return Number.isInteger(v) ? "<class 'int'>" : "<class 'float'>";
+            return "<class 'str'>";
+          }
+          throw new Error(`Function '${name}' is not supported in this mini lab`);
+        }
+        if (FORBIDDEN_IDS.has(name) || !Object.prototype.hasOwnProperty.call(env, name)) {
+          throw new Error(`name '${name}' is not defined`);
+        }
+        return env[name];
+      }
+      throw new Error(`Unexpected token '${tok.value}'`);
+    }
+
+    const result = parseOr();
+    if (pos < tokens.length) throw new Error(`Invalid syntax near '${tokens[pos].value}'`);
+    return result;
+  }
+
+  function splitTopLevelArgs(argStr) {
+    const parts = [];
+    let current = '';
+    let quote = null;
+    let depth = 0;
+    for (let i = 0; i < argStr.length; i++) {
+      const ch = argStr[i];
+      if (quote) {
+        current += ch;
+        if (ch === '\\' && i + 1 < argStr.length) { current += argStr[++i]; continue; }
+        if (ch === quote) quote = null;
+      } else {
+        if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === '(') depth++;
+        else if (ch === ')') depth = Math.max(0, depth - 1);
+        else if (ch === ',' && depth === 0) {
+          parts.push(current.trim());
+          current = '';
+          continue;
+        }
+        current += ch;
+      }
+    }
+    if (current.trim()) parts.push(current.trim());
+    return parts;
+  }
+
+  function findAssignmentSplit(line) {
+    let quote = null;
+    let depth = 0;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (quote) {
+        if (ch === '\\') { i++; continue; }
+        if (ch === quote) quote = null;
+      } else {
+        if (ch === '"' || ch === "'") quote = ch;
+        else if (ch === '(') depth++;
+        else if (ch === ')') depth = Math.max(0, depth - 1);
+        else if (ch === '=' && depth === 0) {
+          const prev = line[i - 1] || '';
+          const next = line[i + 1] || '';
+          if (!['=', '!', '<', '>'].includes(prev) && next !== '=') {
+            return i;
+          }
+        }
+      }
+    }
+    return -1;
+  }
+
+  // =========================================================
   // Section Interactive Labs (Sec 2, 3, 4, 6, 7, 8, 10, 13)
   // =========================================================
-  // Sec 2 Lab: Variables & print simulation
+  // Sec 2 Lab: Variables & print simulation (Safe AST evaluator)
   function runVarsLab() {
     const code = document.getElementById('ed-sec2-1').value;
     const out = document.getElementById('out-sec2-1');
     try {
-      let logs = [];
-      const customPrint = (...args) => logs.push(args.join(' '));
-      const lines = code.split('\n').map(l => l.split('#')[0].trim()).filter(Boolean);
-      const env = {};
-      for (let line of lines) {
+      const logs = [];
+      const lines = code.split('\n').map(stripInlineComment).filter(Boolean);
+      const env = Object.create(null);
+
+      for (const line of lines) {
         if (line.startsWith('print(') && line.endsWith(')')) {
-          const expr = line.slice(6, -1);
-          const fn = new Function(...Object.keys(env), `return (${expr});`);
-          customPrint(fn(...Object.values(env)));
-        } else if (line.includes('=')) {
-          const [k, v] = line.split('=').map(s => s.trim());
-          const fn = new Function(...Object.keys(env), `return (${v});`);
-          env[k] = fn(...Object.values(env));
+          const inner = line.slice(6, -1).trim();
+          const args = inner ? splitTopLevelArgs(inner) : [];
+          const evaluated = args.map(arg => {
+            const val = evalSafeExpr(arg, env);
+            return typeof val === 'boolean' ? (val ? 'True' : 'False') : String(val);
+          });
+          logs.push(evaluated.join(' '));
+        } else {
+          const eqIdx = findAssignmentSplit(line);
+          if (eqIdx > 0) {
+            const varName = line.slice(0, eqIdx).trim();
+            const expr = line.slice(eqIdx + 1).trim();
+            if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(varName) || FORBIDDEN_IDS.has(varName)) {
+              throw new Error(`Invalid variable name '${varName}'`);
+            }
+            env[varName] = evalSafeExpr(expr, env);
+          } else {
+            const val = evalSafeExpr(line, env);
+            if (val !== undefined) logs.push(typeof val === 'boolean' ? (val ? 'True' : 'False') : String(val));
+          }
         }
       }
       out.textContent = logs.length ? logs.join('\n') : 'تم التنفيذ بنجاح (استخدم print() لإظهار النتيجة)';
@@ -1636,8 +2204,8 @@ summary.plot(y='Quantity', kind='line', secondary_y=True, ax=ax, color='r')</pre
   function runIfLab() {
     const d = Number(document.getElementById('testScore').value);
     const city = document.getElementById('testCity').value.trim();
-    let grade = d > 90 ? 'A' : (d >= 80 ? 'B' : (d >= 50 ? 'C' : 'D'));
-    let msg = city === 'Alex' ? 'Welcome to Alex' : (city === 'Cairo' ? 'Welcome to Cairo' : 'Goodbye');
+    const grade = d > 90 ? 'A' : (d >= 80 ? 'B' : (d >= 50 ? 'C' : 'D'));
+    const msg = city === 'Alex' ? 'Welcome to Alex' : (city === 'Cairo' ? 'Welcome to Cairo' : 'Goodbye');
     document.getElementById('out-sec3-1').textContent = `Score (${d}) -> Grade: ${grade}  |  City ('${city}') -> ${msg}`;
   }
 
@@ -1677,11 +2245,11 @@ isnull().sum() -> 0 nulls | duplicated().sum() -> 0 duplicates</pre>`;
 
   // Sec 8 Lab: Cleaning Nulls (ffill vs fillna(0))
   function runCleanLab(mode) {
-    let copy = dirtySampleData.map(r => ({...r}));
+    const copy = dirtySampleData.map(r => ({...r}));
     if (mode === 'ffill') {
       for (let i = 1; i < copy.length; i++) {
-        if (copy[i].Region === null) copy[i].Region = copy[i-1].Region;
-        if (copy[i].Sales === null) copy[i].Sales = copy[i-1].Sales;
+        if (copy[i].Region === null) copy[i].Region = copy[i - 1].Region;
+        if (copy[i].Sales === null) copy[i].Sales = copy[i - 1].Sales;
       }
     } else if (mode === 'zero') {
       copy.forEach(r => {
@@ -1725,7 +2293,7 @@ isnull().sum() -> 0 nulls | duplicated().sum() -> 0 duplicates</pre>`;
     container.innerHTML = Object.entries(regions).map(([reg, val]) => {
       const pct = Math.round((val / maxVal) * 100);
       return `<div class="bar-row">
-        <div class="bar-label">${reg}</div>
+        <div class="bar-label">${escapeHtml(reg)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
         <div class="bar-val">${val.toLocaleString()}</div>
       </div>`;
@@ -1734,15 +2302,199 @@ isnull().sum() -> 0 nulls | duplicated().sum() -> 0 duplicates</pre>`;
   renderMasterChart();
 
   // =========================================================
-  // Sidebar Live Search Filter
+  // Sidebar Filter + Collapsible/Expandable Side Menu
   // =========================================================
-  document.getElementById('searchInput').addEventListener('input', function() {
-    const q = this.value.toLowerCase().trim();
-    document.querySelectorAll('.module').forEach(sec => {
-      const txt = sec.innerText.toLowerCase();
-      sec.style.display = (!q || txt.includes(q)) ? 'block' : 'none';
+  const pySearchInput = document.getElementById('searchInput');
+  if (pySearchInput) {
+    pySearchInput.addEventListener('input', function() {
+      const q = this.value.toLowerCase().trim();
+      let visibleCount = 0;
+      document.querySelectorAll('.module').forEach(sec => {
+        const txt = sec.innerText.toLowerCase();
+        const show = (!q || txt.includes(q));
+        sec.style.display = show ? 'block' : 'none';
+        if (show) visibleCount++;
+      });
+      const emptyEl = document.getElementById('searchEmpty');
+      if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+      if (pyScrollSpy && typeof pyScrollSpy.refresh === 'function') pyScrollSpy.refresh();
+    });
+  }
+
+  const pySidebar = document.getElementById('pySidebar');
+  const pyBackdrop = document.getElementById('pyBackdrop');
+  const pyMenuToggle = document.getElementById('pyMenuToggle');
+  const pySidebarClose = document.getElementById('pySidebarClose');
+  const isDesktopLayout = () => typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 921px)').matches;
+
+  function setPySidebarOpen(open) {
+    if (isDesktopLayout()) {
+      document.body.classList.toggle('py-sidebar-collapsed', !open);
+      if (pyMenuToggle) pyMenuToggle.setAttribute('aria-expanded', String(open));
+      try { localStorage.setItem('pythonSidebarCollapsed', open ? '0' : '1'); } catch (e) {}
+    } else {
+      if (pySidebar) pySidebar.classList.toggle('open', open);
+      if (pyBackdrop) pyBackdrop.classList.toggle('open', open);
+      if (pyMenuToggle) pyMenuToggle.setAttribute('aria-expanded', String(open));
+    }
+  }
+
+  try {
+    if (isDesktopLayout() && localStorage.getItem('pythonSidebarCollapsed') === '1') {
+      setPySidebarOpen(false);
+    }
+  } catch (e) {}
+
+  if (pyMenuToggle) {
+    pyMenuToggle.addEventListener('click', () => {
+      if (isDesktopLayout()) {
+        setPySidebarOpen(document.body.classList.contains('py-sidebar-collapsed'));
+      } else {
+        setPySidebarOpen(!(pySidebar && pySidebar.classList.contains('open')));
+      }
+    });
+  }
+  if (pySidebarClose) pySidebarClose.addEventListener('click', () => setPySidebarOpen(false));
+  if (pyBackdrop) pyBackdrop.addEventListener('click', () => setPySidebarOpen(false));
+
+  document.querySelectorAll('#navList a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (!isDesktopLayout()) setPySidebarOpen(false);
     });
   });
+
+  // =========================================================
+  // Unified Settings Popover + Language Sync
+  // =========================================================
+  const pySettingsToggle = document.getElementById('pySettingsToggle');
+  const pySettingsPopover = document.getElementById('pySettingsPopover');
+  const pyLangToggle = document.getElementById('pyLangToggle');
+
+  function applyPyLanguage(lang) {
+    const mode = lang === 'en' ? 'en' : 'ar';
+    document.documentElement.lang = mode;
+    document.documentElement.dir = mode === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.textContent = el.dataset[mode];
+    });
+    if (window.HubTheme && typeof window.HubTheme.setLanguage === 'function') {
+      window.HubTheme.setLanguage(mode);
+    }
+  }
+
+  try {
+    applyPyLanguage(localStorage.getItem('peterHubLanguage') || 'ar');
+  } catch (e) {}
+
+  if (pyLangToggle) {
+    pyLangToggle.addEventListener('click', () => {
+      const next = document.documentElement.lang === 'en' ? 'ar' : 'en';
+      applyPyLanguage(next);
+    });
+  }
+
+  if (pySettingsToggle && pySettingsPopover) {
+    function positionPySettings() {
+      const r = pySettingsToggle.getBoundingClientRect();
+      pySettingsPopover.style.top = Math.min(r.bottom + 8, window.innerHeight - 90) + 'px';
+      if (document.documentElement.dir === 'ltr') {
+        pySettingsPopover.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+        pySettingsPopover.style.left = 'auto';
+      } else {
+        pySettingsPopover.style.left = Math.max(8, r.left) + 'px';
+        pySettingsPopover.style.right = 'auto';
+      }
+    }
+
+    pySettingsToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      positionPySettings();
+      const willOpen = !pySettingsPopover.classList.contains('open');
+      pySettingsPopover.classList.toggle('open', willOpen);
+      pySettingsToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', e => {
+      if (!pySettingsPopover.contains(e.target) && e.target !== pySettingsToggle) {
+        pySettingsPopover.classList.remove('open');
+        pySettingsToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // =========================================================
+  // Find Tool + Deterministic Scroll Headline Indicator
+  // =========================================================
+  const pyFindToggle = document.getElementById('pyFindToggle');
+  const pyFindBar = document.getElementById('pyFindBar');
+  const pyFindInput = document.getElementById('pyFindInput');
+  let pyFindCtrl = null;
+
+  if (window.HubTheme && typeof window.HubTheme.createFindController === 'function') {
+    pyFindCtrl = window.HubTheme.createFindController({
+      root: document.getElementById('mainContent'),
+      input: pyFindInput,
+      countEl: document.getElementById('pyFindCount'),
+      prevBtn: document.getElementById('pyFindPrev'),
+      nextBtn: document.getElementById('pyFindNext'),
+      clearBtn: document.getElementById('pyFindClear'),
+      onQueryChange: () => {
+        // Ensure hidden modules from sidebar filter become visible during Find
+        if (pySearchInput && pySearchInput.value.trim()) {
+          pySearchInput.value = '';
+          document.querySelectorAll('.module').forEach(sec => { sec.style.display = 'block'; });
+          const emptyEl = document.getElementById('searchEmpty');
+          if (emptyEl) emptyEl.style.display = 'none';
+        }
+      }
+    });
+  }
+
+  function setPyFindOpen(open) {
+    if (!pyFindBar || !pyFindToggle) return;
+    pyFindBar.classList.toggle('open', open);
+    pyFindToggle.setAttribute('aria-expanded', String(open));
+    if (open && pyFindInput) {
+      pyFindInput.focus();
+    } else if (!open && pyFindCtrl) {
+      pyFindCtrl.clear();
+    }
+  }
+
+  if (pyFindToggle) {
+    pyFindToggle.addEventListener('click', () => {
+      setPyFindOpen(!(pyFindBar && pyFindBar.classList.contains('open')));
+    });
+  }
+  document.getElementById('pyFindClear')?.addEventListener('click', () => {
+    setPyFindOpen(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (pySettingsPopover) pySettingsPopover.classList.remove('open');
+      if (pyFindBar && pyFindBar.classList.contains('open')) setPyFindOpen(false);
+      if (!isDesktopLayout()) setPySidebarOpen(false);
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      setPyFindOpen(true);
+    }
+  });
+
+  let pyScrollSpy = null;
+  if (window.HubTheme && typeof window.HubTheme.initScrollSpy === 'function') {
+    pyScrollSpy = window.HubTheme.initScrollSpy({
+      sections: document.querySelectorAll('#mainContent section.module[id]'),
+      links: document.querySelectorAll('#navList a'),
+      headlineEl: document.getElementById('pyHeadlineText'),
+      pctEl: document.getElementById('pyHeadlinePct'),
+      progressEl: document.getElementById('pyProgressFill'),
+      sidebarScrollEl: document.getElementById('navList'),
+      offset: 135,
+      getTitle: sec => (sec.querySelector('.module-title')?.textContent || sec.id).replace(/\s+/g, ' ').trim()
+    });
+  }
 </script>
 </body>
 </html>

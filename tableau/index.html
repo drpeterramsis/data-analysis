@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 
-<html data-theme="light" dir="rtl" lang="ar">
+<html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#f7faff"/>
 <title>دليل مذاكرة Tableau الاحترافي | Data Analysis Diploma</title>
+<!-- Shared Theme Controller (executes before first paint to prevent theme flash) -->
+<script src="../assets/theme.js"></script>
+<!-- Shared Global Design System -->
+<link rel="stylesheet" href="../assets/theme.css"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -38,8 +44,8 @@
 <style>
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      background-color: #eef2f6;
-      color: #1e293b;
+      background-color: var(--hub-bg);
+      color: var(--hub-text);
       line-height: 1.8;
     }
 
@@ -214,39 +220,38 @@
       }
     }
   </style>
-<meta content="light" name="color-scheme"/><style>
-/* Reader shell: forced light theme, mobile-first navigation */
-:root{color-scheme:light!important;--reader-scale:1;--reader-sidebar-width:288px;--reader-header-height:64px}
-html{scroll-behavior:smooth;scroll-padding-top:85px;background:#f4f7fb!important}
-body{color-scheme:light!important;background:#f4f7fb!important;color:#17243b!important;overflow-x:hidden}
-.reader-topbar{position:sticky;top:0;z-index:80;background:#fff!important;color:#152b4b!important;border-bottom:1px solid #dbe3ee;box-shadow:0 2px 12px #0c2b5210}
+<style>
+/* Reader shell: unified Light/Dark theme via shared --hub-* tokens, mobile-first navigation */
+:root{--reader-scale:1;--reader-sidebar-width:288px;--reader-header-height:64px}
+html{scroll-behavior:smooth;scroll-padding-top:85px;background:var(--hub-bg)!important}
+body{background:var(--hub-bg)!important;color:var(--hub-text)!important;overflow-x:hidden}
+.reader-topbar{position:sticky;top:0;z-index:80;background:var(--hub-header-bg)!important;backdrop-filter:blur(10px);color:var(--hub-text)!important;border-bottom:1px solid var(--hub-border);box-shadow:var(--hub-shadow)}
 .reader-topbar-inner{min-height:var(--reader-header-height);display:flex;align-items:center;gap:10px;padding:8px 16px;max-width:1600px;margin:auto}
-.reader-brand{display:flex;flex-direction:column;min-width:0;line-height:1.3}.reader-brand strong{font-size:15px}.reader-brand span{font-size:11px;color:#65748a}
+.reader-brand{display:flex;flex-direction:column;min-width:0;line-height:1.3}.reader-brand strong{font-size:15px;color:var(--hub-text)}.reader-brand span{font-size:11px;color:var(--hub-muted)}
 .reader-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-.reader-icon-btn,.reader-size-controls button,.sidebar-header button,.reader-search button{background:#edf3f9;border:1px solid #d5dfeb;border-radius:10px;color:#19395f;min-height:38px;min-width:38px;cursor:pointer;font-weight:700}
-.reader-icon-btn:hover,.reader-size-controls button:hover{background:#dfeaf7}
-.reader-size-controls{display:flex;align-items:center;gap:3px;background:#f6f9fc;border:1px solid #dbe3ee;border-radius:11px;padding:3px}
-.reader-size-controls button{min-width:32px;min-height:32px;border:0;background:transparent}.reader-size-controls span{min-width:43px;text-align:center;font-size:12px;font-family:Arial,sans-serif}
-.reader-search{display:none;background:white;padding:12px 16px;border-top:1px solid #e4eaf2;position:relative;max-width:100%}.reader-search.open{display:block}
-.reader-search input{display:block;width:100%;max-width:900px;margin:auto;border:1px solid #b8c9de;border-radius:12px;padding:12px 42px 12px 15px;outline-color:#4e79a7;background:#fff;color:#17243b;direction:auto}
-.reader-search>button{position:absolute;top:17px;right:max(22px,calc((100vw - 900px)/2 + 7px));min-height:30px;min-width:30px}
-#searchResults{max-width:900px;margin:7px auto 0;max-height:45vh;overflow-y:auto}#searchResults a{display:block;padding:8px 12px;border-bottom:1px solid #e8eef5;color:#254c79;font-size:13px}#searchResults a:hover{background:#edf4fc}
-.reader-sidebar{position:fixed;z-index:90;top:0;bottom:0;right:0;width:min(var(--reader-sidebar-width),86vw);background:#fff;color:#17243b;box-shadow:-10px 0 30px #152b4b22;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;border-left:1px solid #dce4ed}
-.reader-sidebar.open{transform:translateX(0)}.sidebar-header{padding:17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4ebf3}.sidebar-search-hint{font-size:12px;color:#64748b;padding:10px 16px}
-.sidebar-links{overflow-y:auto;overscroll-behavior:contain;padding:0 9px 20px;flex:1}.sidebar-links a{display:block;padding:10px 12px;margin:2px 0;border-radius:9px;color:#263e60;font-size:13px;line-height:1.5;text-decoration:none}.sidebar-links a:hover,.sidebar-links a.active{background:#e7f1fb;color:#1c5289;font-weight:700}.sidebar-footer{padding:13px;border-top:1px solid #e4ebf3;font-size:12px;color:#65748a}
-.reader-backdrop{display:none;position:fixed;inset:0;z-index:85;background:#14243b7d}.reader-backdrop.open{display:block}
+.reader-icon-btn,.reader-size-controls button,.sidebar-header button,.reader-search button{background:var(--hub-surface-2);border:1px solid var(--hub-border);border-radius:10px;color:var(--hub-text);min-height:38px;min-width:38px;cursor:pointer;font-weight:700}
+.reader-icon-btn:hover,.reader-size-controls button:hover{background:var(--hub-primary-soft);border-color:var(--hub-primary);color:var(--hub-primary)}
+.reader-size-controls{display:flex;align-items:center;gap:3px;background:var(--hub-surface-2);border:1px solid var(--hub-border);border-radius:11px;padding:3px}
+.reader-size-controls button{min-width:32px;min-height:32px;border:0;background:transparent}.reader-size-controls span{min-width:43px;text-align:center;font-size:12px;font-family:Arial,sans-serif;color:var(--hub-text)}
+.reader-search{display:none;background:var(--hub-surface);padding:10px 16px;border-top:1px solid var(--hub-border);position:relative;max-width:100%}.reader-search.open{display:block}
+.reader-search input.hub-find-input{display:block;flex:1 1 220px;min-width:0;border:1px solid var(--hub-border-strong);border-radius:10px;padding:9px 12px;outline-color:var(--hub-primary);background:var(--hub-surface-2);color:var(--hub-text);direction:auto}
+#searchResults{max-width:920px;margin:7px auto 0;max-height:38vh;overflow-y:auto}#searchResults a{display:block;padding:8px 12px;border-bottom:1px solid var(--hub-border);color:var(--hub-primary);font-size:13px}#searchResults a:hover{background:var(--hub-primary-soft)}
+.reader-sidebar{position:fixed;z-index:260;top:0;bottom:0;right:0;width:min(var(--reader-sidebar-width),86vw);background:var(--hub-surface);color:var(--hub-text);box-shadow:var(--hub-shadow-lg);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;border-left:1px solid var(--hub-border)}
+.reader-sidebar.open{transform:translateX(0)}.sidebar-header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hub-border)}.sidebar-search-hint{font-size:12px;color:var(--hub-muted);padding:8px 14px}
+.sidebar-links{overflow-y:auto;overscroll-behavior:contain;padding:0 9px 20px;flex:1}.sidebar-links a{display:block;padding:10px 12px;margin:2px 0;border-radius:9px;color:var(--hub-text-soft);font-size:13px;line-height:1.5;text-decoration:none}.sidebar-links a:hover,.sidebar-links a.active{background:var(--hub-primary-soft);color:var(--hub-primary);font-weight:700;border-inline-start:3px solid var(--hub-primary)}.sidebar-footer{padding:13px;border-top:1px solid var(--hub-border);font-size:12px;color:var(--hub-muted)}
+.reader-backdrop{display:none;position:fixed;inset:0;z-index:255;background:rgba(15,23,42,.55)}.reader-backdrop.open{display:block}
 .reader-main{width:100%;max-width:1180px!important;margin:0 auto!important;padding:clamp(12px,2.5vw,32px)!important;min-width:0}
 .reader-main section{scroll-margin-top:90px}.reader-main img,.reader-main svg{max-width:100%;height:auto}.reader-main pre{overflow-x:auto;max-width:100%}.reader-main .tb-window{max-width:100%;overflow-x:auto}
 .reader-main table{max-width:100%;width:100%;}.reader-main :is(.overflow-x-auto,.overflow-auto){-webkit-overflow-scrolling:touch}
 .reader-main :is(p,li,td,th,summary,blockquote){overflow-wrap:anywhere}
 .reader-main{font-size:calc(16px * var(--reader-scale))!important}
 .reader-main .text-xs{font-size:calc(12px * var(--reader-scale))!important}.reader-main .text-sm{font-size:calc(14px * var(--reader-scale))!important}.reader-main .text-base{font-size:calc(16px * var(--reader-scale))!important}.reader-main .text-lg{font-size:calc(18px * var(--reader-scale))!important}.reader-main .text-xl{font-size:calc(20px * var(--reader-scale))!important}.reader-main .text-2xl{font-size:calc(24px * var(--reader-scale))!important}.reader-main .text-3xl{font-size:calc(30px * var(--reader-scale))!important}
-@media(min-width:1200px){.reader-sidebar{top:var(--reader-header-height);right:auto;left:0;transform:none;box-shadow:none;border-left:0;border-right:1px solid #e0e7ef;height:calc(100vh - var(--reader-header-height))}.reader-sidebar .sidebar-header button{display:none}.reader-main{margin-left:calc(var(--reader-sidebar-width) + max(0px,(100vw - var(--reader-sidebar-width) - 1180px)/2))!important;width:calc(100% - var(--reader-sidebar-width))!important;max-width:1180px!important}.reader-backdrop{display:none!important}#menuToggle{display:none}}
-@media(max-width:640px){.reader-topbar-inner{gap:6px;padding:7px 9px}.reader-brand strong{font-size:13px}.reader-brand span{font-size:10px}.reader-tools{gap:3px}.reader-size-controls{gap:0}.reader-size-controls button{min-width:29px;padding:0 2px}.reader-size-controls span{min-width:34px;font-size:10px}.reader-size-controls #fontReset{display:none}.reader-icon-btn{min-width:34px;min-height:36px}.reader-main{padding:10px!important}.reader-main section,.reader-main header,.reader-main footer{max-width:100%}.reader-main :is(.grid,.flex){min-width:0}.reader-main table{font-size:.88em}.reader-main td,.reader-main th{padding:6px!important}.reader-main .tb-window{font-size:11px}.reader-main [class*="min-w-"]{max-width:100%}}
+@media(min-width:1200px){.reader-sidebar{top:var(--reader-header-height);right:auto;left:0;transform:none;box-shadow:none;border-left:0;border-right:1px solid var(--hub-border);height:calc(100vh - var(--reader-header-height))}.reader-sidebar .sidebar-header button{display:none}.reader-main{margin-left:calc(var(--reader-sidebar-width) + max(0px,(100vw - var(--reader-sidebar-width) - 1180px)/2))!important;width:calc(100% - var(--reader-sidebar-width))!important;max-width:1180px!important}.reader-backdrop{display:none!important}#menuToggle{display:none}}
+@media(max-width:640px){.reader-topbar-inner{gap:5px;padding:7px 8px}.reader-brand strong{font-size:13px}.reader-brand span{font-size:10px}.reader-tools{gap:3px}.reader-size-controls{gap:0}.reader-size-controls button{min-width:29px;padding:0 2px}.reader-size-controls span{min-width:34px;font-size:10px}.reader-size-controls #fontReset{display:none}.reader-icon-btn{min-width:32px;min-height:34px}.hub-theme-toggle{padding:5px 8px;font-size:11px;min-height:34px}.reader-main{padding:10px!important}.reader-main section,.reader-main header,.reader-main footer{max-width:100%}.reader-main :is(.grid,.flex){min-width:0}.reader-main table{font-size:.88em}.reader-main td,.reader-main th{padding:6px!important}.reader-main .tb-window{font-size:11px}.reader-main [class*="min-w-"]{max-width:100%}}
 @media print{.reader-topbar,.reader-sidebar,.reader-backdrop{display:none!important}.reader-main{margin:0!important;width:100%!important;max-width:100%!important}}
 </style><style>
-:root{color-scheme:light!important}html,body{background:#f6f8fc!important}body{direction:rtl} .hub-back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#1757aa;font-weight:800;font-size:13px;padding:8px 12px;border:1px solid #dbe5f3;border-radius:10px;background:#fff;white-space:nowrap}.hub-back:hover{background:#eef5ff}.reader-brand strong{font-size:14px}.reader-topbar-inner{gap:8px}.hub-lang{border:1px solid #d2dfed;background:white;border-radius:10px;padding:8px 10px;font-weight:800;color:#173d70;cursor:pointer}.hub-en-note{background:#eaf3ff;border:1px solid #b9d8fa;padding:13px 16px;border-radius:12px;margin:14px 0;color:#173d70;font-size:14px;line-height:1.7}.hub-en-heading{font-size:13px;font-weight:700;color:#376b9e;margin:4px 0 8px;direction:ltr;text-align:left}.hub-tool-gallery{background:white;border:1px solid #dce6f2;border-radius:16px;padding:18px;margin:14px 0}.hub-tool-gallery h3{font-size:19px;font-weight:800;margin-bottom:10px}.hub-tool-gallery p{font-size:14px;color:#475569}.hub-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:15px}.hub-gallery-grid figure{margin:0;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff}.hub-gallery-grid img{display:block;width:100%;height:auto;object-fit:contain}.hub-gallery-grid figcaption{padding:10px 12px;font-size:13px;line-height:1.6}.hub-english-mode .hub-en-note{display:block}.hub-arabic-mode .hub-en-note{display:none}.hub-english-mode .hub-en-heading{display:block}.hub-arabic-mode .hub-en-heading{display:none}@media(max-width:680px){.reader-topbar-inner{padding-inline:8px}.hub-back{font-size:11px;padding:7px}.hub-lang{padding:7px;font-size:12px}.reader-brand span{display:none}.reader-brand strong{font-size:12px}.reader-size-controls #fontValue{display:none}.hub-gallery-grid{grid-template-columns:1fr}.study-card{overflow-wrap:anywhere;max-width:100%}table{display:block;max-width:100%;overflow-x:auto}img,svg{max-width:100%;height:auto}}</style><style id="reader-ux-v2">
-:root{--reader-scale:.9}
+html,body{background:var(--hub-bg)!important}body{direction:rtl} .hub-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--hub-primary);font-weight:800;font-size:13px;padding:7px 11px;border:1px solid var(--hub-border);border-radius:10px;background:var(--hub-surface-2);white-space:nowrap}.hub-back:hover{background:var(--hub-primary-soft);border-color:var(--hub-primary)}.reader-brand strong{font-size:14px}.reader-topbar-inner{gap:8px}.hub-lang{border:1px solid var(--hub-border);background:var(--hub-surface-2);border-radius:10px;padding:7px 10px;min-height:36px;font-weight:800;font-size:13px;color:var(--hub-text);cursor:pointer;white-space:nowrap}.hub-lang:hover{background:var(--hub-primary-soft);border-color:var(--hub-primary);color:var(--hub-primary)}.hub-en-note{background:#eaf3ff;border:1px solid #b9d8fa;padding:13px 16px;border-radius:12px;margin:14px 0;color:#173d70;font-size:14px;line-height:1.7}.hub-en-heading{font-size:13px;font-weight:700;color:#376b9e;margin:4px 0 8px;direction:ltr;text-align:left}.hub-tool-gallery{background:var(--hub-surface);border:1px solid var(--hub-border);border-radius:16px;padding:18px;margin:14px 0}.hub-tool-gallery h3{font-size:19px;font-weight:800;margin-bottom:10px}.hub-tool-gallery p{font-size:14px;color:var(--hub-text-soft)}.hub-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:15px}.hub-gallery-grid figure{margin:0;border:1px solid var(--hub-border);border-radius:12px;overflow:hidden;background:var(--hub-surface)}.hub-gallery-grid img{display:block;width:100%;height:auto;object-fit:contain}.hub-gallery-grid figcaption{padding:10px 12px;font-size:13px;line-height:1.6}.hub-english-mode .hub-en-note{display:block}.hub-arabic-mode .hub-en-note{display:none}.hub-english-mode .hub-en-heading{display:block}.hub-arabic-mode .hub-en-heading{display:none}@media(max-width:680px){.reader-topbar-inner{padding-inline:8px}.hub-back{font-size:11px;padding:6px 8px}.hub-lang{padding:6px 8px;font-size:11px;min-height:34px}.reader-brand span{display:none}.reader-brand strong{font-size:12px}.reader-size-controls #fontValue{display:none}.hub-gallery-grid{grid-template-columns:1fr}.study-card{overflow-wrap:anywhere;max-width:100%}table{display:block;max-width:100%;overflow-x:auto}img,svg{max-width:100%;height:auto}}</style><style id="reader-ux-v2">
+:root{--reader-scale:var(--hub-font-scale,1)}
 .reader-main{line-height:1.65!important}
 .reader-main :is(h1,h2,h3){line-height:1.35!important;overflow-wrap:break-word}
 .reader-main .study-card{padding:clamp(13px,2.3vw,24px)!important}
@@ -254,11 +259,11 @@ body{color-scheme:light!important;background:#f4f7fb!important;color:#17243b!imp
 .reader-main .text-2xl{font-size:calc(22px * var(--reader-scale))!important}
 .reader-main .text-xl{font-size:calc(19px * var(--reader-scale))!important}
 .reader-main .text-lg{font-size:calc(17px * var(--reader-scale))!important}
-.reader-settings{display:none;position:absolute;z-index:100;top:calc(100% + 5px);inset-inline-end:14px;width:min(310px,calc(100vw - 24px));background:white;border:1px solid #d7e2ee;border-radius:16px;padding:16px;box-shadow:0 16px 45px #152b4b24;direction:rtl;color:#173153}
-.reader-settings.open{display:block}.reader-topbar{position:sticky}.settings-heading{font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:8px}.settings-heading span{font-size:11px;color:#61718a;font-weight:500}.settings-subtitle{margin:13px 0 8px;font-size:13px}.reader-settings .reader-size-controls{display:flex!important;justify-content:center;gap:8px}.reader-settings .reader-size-controls button{min-width:45px!important;min-height:38px;padding:5px 10px!important}.reader-settings #fontValue{display:inline-flex!important;align-items:center;justify-content:center;min-width:45px!important;font-size:12px!important}.reader-settings #fontReset{display:inline-block!important;font-size:12px}.settings-note{font-size:11px;color:#64748b;margin-top:12px}
-.mobile-section-select{display:none;max-width:155px;min-width:0;border:1px solid #d6e1ef;border-radius:10px;background:#f6f9fe;color:#173153;font-size:12px;font-weight:700;padding:8px 5px;outline-offset:2px}
-@media(max-width:760px){.mobile-section-select{display:block;flex:1;max-width:150px}#menuToggle{display:none!important}.reader-brand{display:none!important}.reader-topbar-inner{gap:5px!important;padding:7px 8px!important}.reader-tools{margin-inline-start:auto!important}.hub-back{font-size:11px!important;padding:7px!important;white-space:nowrap}.hub-lang{font-size:11px!important;padding:7px!important}.reader-main{padding:10px!important;font-size:calc(14px * var(--reader-scale))!important}.reader-main :is(.text-3xl){font-size:calc(22px * var(--reader-scale))!important}.reader-main :is(.text-2xl){font-size:calc(20px * var(--reader-scale))!important}.reader-main :is(.text-xl){font-size:calc(18px * var(--reader-scale))!important}.reader-main .study-card{padding:14px!important}.reader-main .grid{min-width:0}.reader-main .reader-hero{padding:15px!important}.reader-sidebar{display:none!important}.reader-backdrop{display:none!important}}
-@media(max-width:390px){.mobile-section-select{max-width:108px;font-size:11px}.hub-back{max-width:85px;overflow:hidden;text-overflow:ellipsis}.reader-topbar-inner{gap:3px!important}.reader-icon-btn{min-width:33px!important;padding:5px!important}}
+.reader-settings{display:none;position:absolute;z-index:100;top:calc(100% + 5px);inset-inline-end:14px;width:min(310px,calc(100vw - 24px));background:var(--hub-surface);border:1px solid var(--hub-border);border-radius:16px;padding:16px;box-shadow:var(--hub-shadow-lg);direction:rtl;color:var(--hub-text)}
+.reader-settings.open{display:block}.reader-topbar{position:sticky}.settings-heading{font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:8px}.settings-heading span{font-size:11px;color:var(--hub-muted);font-weight:500}.settings-subtitle{margin:13px 0 8px;font-size:13px}.reader-settings .reader-size-controls{display:flex!important;justify-content:center;gap:8px}.reader-settings .reader-size-controls button{min-width:45px!important;min-height:38px;padding:5px 10px!important}.reader-settings #fontValue{display:inline-flex!important;align-items:center;justify-content:center;min-width:45px!important;font-size:12px!important}.reader-settings #fontReset{display:inline-block!important;font-size:12px}.settings-note{font-size:11px;color:var(--hub-muted);margin-top:12px}
+.mobile-section-select{display:none;max-width:155px;min-width:0;border:1px solid var(--hub-border);border-radius:10px;background:var(--hub-surface-2);color:var(--hub-text);font-size:12px;font-weight:700;padding:8px 5px;outline-offset:2px}
+@media(max-width:760px){.mobile-section-select{display:block;flex:1;max-width:150px}.reader-brand{display:none!important}.reader-topbar-inner{gap:5px!important;padding:7px 8px!important}.reader-tools{margin-inline-start:auto!important}.hub-back{font-size:11px!important;padding:6px 8px!important;white-space:nowrap}.hub-lang{font-size:11px!important;padding:6px 8px!important}.reader-main{padding:10px!important;font-size:calc(14px * var(--reader-scale))!important}.reader-main :is(.text-3xl){font-size:calc(22px * var(--reader-scale))!important}.reader-main :is(.text-2xl){font-size:calc(20px * var(--reader-scale))!important}.reader-main :is(.text-xl){font-size:calc(18px * var(--reader-scale))!important}.reader-main .study-card{padding:14px!important}.reader-main .grid{min-width:0}.reader-main .reader-hero{padding:15px!important}}
+@media(max-width:390px){.mobile-section-select{max-width:108px;font-size:11px}.hub-back{max-width:74px;overflow:hidden;text-overflow:ellipsis}.reader-topbar-inner{gap:3px!important}.reader-icon-btn{min-width:31px!important;padding:4px!important}}
 </style>
 <style id="tableau-true-color-tags">
 .tableau-tag.dimension{background:#dbeafe!important;color:#1d4ed8!important;border:1px solid #93c5fd!important}
@@ -343,9 +348,9 @@ body{color-scheme:light!important;background:#f4f7fb!important;color:#17243b!imp
 @media(max-width:650px){#simple-learning{font-size:14px!important;padding:14px!important}#simple-learning .learn-grid{grid-template-columns:minmax(0,1fr)!important}#simple-learning .learn-card :is(p,li){font-size:14px!important}#chapter-panel{padding:12px}}
 </style>
 </head>
-<body class="antialiased">
+<body class="antialiased tableau-page">
 <!-- Top Sticky Navigation & Action Bar -->
-<nav class="reader-topbar no-print"><div class="reader-topbar-inner"><button aria-controls="readerSidebar" aria-expanded="false" aria-label="فتح قائمة المحتويات" class="reader-icon-btn" id="menuToggle">☰</button><select id="mobileSectionSelect" class="mobile-section-select" aria-label="اختر قسمًا / Choose section"><option value="simple-learning">🎯 دليل مبسط + العلاقات + أشهر الأخطاء</option><option value="">☰ الأقسام / Sections</option></select><a class="hub-back" href="../">⌂ Home / الرئيسية</a><div class="reader-brand"><strong>Tableau Study Guide</strong><span>Data Analysis Diploma · دليل تفاعلي</span></div><div class="reader-tools"><button aria-label="بحث" class="reader-icon-btn" id="searchToggle">⌕</button><button class="reader-icon-btn" id="settingsToggle" aria-label="الإعدادات / Settings" aria-expanded="false" aria-controls="readerSettings" title="الإعدادات">⚙</button></div><button aria-label="Switch language" class="hub-lang" id="hubLangToggle" type="button">English</button></div><div class="reader-settings" id="readerSettings" role="group" aria-label="إعدادات القراءة"><div class="settings-heading">⚙ إعدادات القراءة <span>Reading settings</span></div><div class="settings-subtitle">حجم الخط / Text size</div><div aria-label="التحكم في حجم النص" class="reader-size-controls"><button aria-label="تصغير الخط" id="fontDecrease">A−</button><span id="fontValue">90%</span><button aria-label="تكبير الخط" id="fontIncrease">A+</button><button aria-label="إعادة الحجم الافتراضي" id="fontReset">إعادة ضبط / Reset</button></div><div class="settings-note">☀ الوضع الفاتح مفعّل دائمًا</div></div><div class="reader-search" id="readerSearch"><input aria-label="البحث في الدليل" autocomplete="off" id="readerSearchInput" placeholder="ابحث في الفصول والشرح... Search Tableau" type="search"/><button aria-label="مسح البحث" id="searchClear">✕</button><div aria-live="polite" id="searchResults" role="status"></div></div></nav><div class="reader-backdrop no-print" id="readerBackdrop"></div><aside class="reader-sidebar no-print" id="readerSidebar"><div class="sidebar-header"><strong>📚 المحتويات</strong><button aria-label="إغلاق القائمة" id="sidebarClose">✕</button></div><div class="sidebar-search-hint">اختار عنوان الدرس من القائمة</div><div class="sidebar-filter-box"><input id="sidebarFilter" type="search" autocomplete="off" placeholder="ابحث عن درس... / Search topics" aria-label="بحث في عناوين الدروس"><button id="sidebarFilterClear" type="button" aria-label="مسح البحث">×</button></div><p id="sidebarFilterEmpty" class="sidebar-empty" hidden>لا توجد نتائج / No matching topics</p><div class="sidebar-links" id="sidebarLinks"><a href="#simple-learning">🎯 دليل مبسط · Relationships · Errors</a></div><div class="sidebar-footer">Light mode دائمًا ☀️</div></aside>
+<nav class="reader-topbar no-print"><div class="reader-topbar-inner"><button aria-controls="readerSidebar" aria-expanded="false" aria-label="فتح أو طي قائمة المحتويات" class="reader-icon-btn" id="menuToggle" title="إظهار أو إخفاء القائمة الجانبية">☰</button><select id="mobileSectionSelect" class="mobile-section-select" aria-label="اختر قسمًا / Choose section"><option value="simple-learning">🎯 دليل مبسط + العلاقات + أشهر الأخطاء</option><option value="">☰ الأقسام / Sections</option></select><div class="hub-main-menu" data-main-menu><button type="button" class="hub-menu-btn" data-menu-trigger aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">⌂</span><span class="hub-menu-label hub-hide-sm">القائمة الرئيسية</span><span aria-hidden="true">▾</span></button><div class="hub-menu-dropdown" role="menu" hidden><a role="menuitem" href="../">🏠 الرئيسية · Home</a><a role="menuitem" href="./" class="is-current">📊 دليل Tableau (الحالي)</a><a role="menuitem" href="../python/">🐍 دليل Python</a></div></div><div class="reader-brand"><strong>Tableau Study Guide</strong><span>Data Analysis Diploma · دليل تفاعلي</span></div><div class="reader-tools"><button aria-label="بحث في الصفحة (Ctrl+K)" class="reader-icon-btn" id="searchToggle" title="بحث في الصفحة (Ctrl+K)">🔍</button><button class="reader-icon-btn" id="settingsToggle" aria-label="الإعدادات / Settings" aria-expanded="false" aria-controls="readerSettings" title="الإعدادات">⚙</button><button class="hub-theme-toggle" type="button" data-theme-toggle aria-label="تبديل المظهر"></button></div><button aria-label="Switch language" class="hub-lang" id="hubLangToggle" data-lang-toggle type="button">English</button></div><div class="hub-headline-bar" id="tableauHeadlineBar"><span class="hub-headline-label" id="tableauHeadlineText">📍 🎯 دليل Tableau المبسّط</span><span class="hub-headline-pct" id="tableauHeadlinePct">0%</span><div class="hub-progress-track"><div class="hub-progress-fill" id="tableauProgressFill"></div></div></div><div class="reader-settings" id="readerSettings" role="group" aria-label="إعدادات القراءة"><div class="settings-heading">⚙ الإعدادات الموحدة <span>Synced Settings</span></div><div class="settings-subtitle">حجم الخط / Text size</div><div aria-label="التحكم في حجم النص" class="reader-size-controls"><button aria-label="تصغير الخط" id="fontDecrease" data-font-dec>A−</button><span id="fontValue" data-font-value>100%</span><button aria-label="تكبير الخط" id="fontIncrease" data-font-inc>A+</button><button aria-label="إعادة الحجم الافتراضي" id="fontReset" data-font-reset>إعادة ضبط / Reset</button></div><div class="hub-settings-row"><span>المظهر / Theme</span><button class="hub-theme-toggle" type="button" data-theme-toggle aria-label="تبديل المظهر"></button></div><div class="hub-settings-row"><span>اللغة / Language</span><button class="hub-lang" id="settingsLangToggle" data-lang-toggle type="button">English</button></div><div class="settings-note" data-theme-status>☀️ الوضع الفاتح مفعّل</div></div><div class="reader-search" id="readerSearch"><div class="hub-find-inner"><input aria-label="البحث في الدليل" autocomplete="off" id="readerSearchInput" class="hub-find-input" placeholder="ابحث في الفصول والشرح... Search Tableau (Enter للتالي)" type="search"/><span class="hub-find-count" id="tbFindCount"></span><button type="button" class="hub-find-btn" id="tbFindPrev" aria-label="Previous match" title="النتيجة السابقة (Shift+Enter)">↑</button><button type="button" class="hub-find-btn" id="tbFindNext" aria-label="Next match" title="النتيجة التالية (Enter)">↓</button><button type="button" class="hub-find-btn" id="searchClear" aria-label="مسح وإغلاق البحث" title="مسح وإغلاق (Esc)">✕</button></div><div aria-live="polite" id="searchResults" role="status"></div></div></nav><div class="reader-backdrop no-print" id="readerBackdrop"></div><aside class="reader-sidebar no-print" id="readerSidebar"><div class="sidebar-header"><strong>📚 المحتويات</strong><button aria-label="إغلاق القائمة" id="sidebarClose">✕</button></div><div class="hub-sidebar-navblock" aria-label="Main Menu"><a href="../">🏠 الرئيسية</a><a href="./" class="is-current">📊 Tableau</a><a href="../python/">🐍 Python</a></div><div class="sidebar-search-hint">اختار عنوان الدرس من القائمة</div><div class="sidebar-filter-box"><input id="sidebarFilter" type="search" autocomplete="off" placeholder="ابحث عن درس... / Search topics" aria-label="بحث في عناوين الدروس"><button id="sidebarFilterClear" type="button" aria-label="مسح البحث">×</button></div><div class="hub-sidebar-tools"><button type="button" id="tbExpandAll">⊞ توسيع الكل</button><button type="button" id="tbCollapseAll">⊟ طي الكل</button></div><p id="sidebarFilterEmpty" class="sidebar-empty" hidden>لا توجد نتائج / No matching topics</p><div class="sidebar-links" id="sidebarLinks"><a href="#simple-learning">🎯 دليل مبسط · Relationships · Errors</a></div><div class="sidebar-footer" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span data-theme-status>☀️ الوضع الفاتح مفعّل</span><span class="hub-version-badge">v1.0.004</span></div></aside>
 <!-- Main Container -->
 <main class="max-w-6xl mx-auto px-4 py-7 space-y-6 reader-main" id="readerMain">
 <!-- Hero Banner -->
@@ -1922,7 +1927,7 @@ G.addEventListener("change",e=>{st[e.target.dataset.k]=e.target.checked;try{loca
 <span>Tableau Desktop Interactive Study Guide · Data Analysis Diploma</span>
 <span>إعداد وتنسيق شامل لملاحظات التدريب</span>
 <!-- Version number updated in footer -->
-<span class="font-mono font-semibold text-slate-600">v1.0.001</span>
+<span class="hub-version-badge">v1.0.004</span>
 </div>
 </footer>
 </main>
@@ -1957,18 +1962,86 @@ const closeMenu=()=>{side.classList.remove('open');shade.classList.remove('open'
 $('menuToggle').addEventListener('click',()=>side.classList.contains('open')?closeMenu():openMenu());$('sidebarClose').addEventListener('click',closeMenu);shade.addEventListener('click',closeMenu);
 const sections=[...document.querySelectorAll('#readerMain section[id]')];
 const norm=s=>(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[\u064b-\u065f]/g,'').trim();
-const SECTION_NAMES={"sec-visual-locator": "دليل أدوات Tableau وأماكنها", "sec-flow": "خريطة العمل من البيانات إلى Dashboard", "sec-ui": "واجهة Tableau", "sec-chart": "إنشاء أول رسم بياني", "chart-decision-guide": "اختيار الرسم البياني المناسب", "sec-marks": "بطاقة Marks والتنسيق البصري", "sec-treemap": "Tree Map وBubbles", "sec-maps": "الخرائط الجغرافية", "sec-calc": "الحقول المحسوبة", "sec-dash": "إنشاء Dashboard", "sec-filters": "Filters وActions", "sec-format": "تنسيق الرسوم ولوحات التحكم", "sec-story": "إنشاء Story", "sec-publish": "حفظ ونشر Tableau", "sec-lab": "تطبيق عملي تفاعلي", "sec-quiz": "أسئلة المراجعة", "sec-summary": "ملخص المراجعة", "complete-guide": "دليل المشروع المتكامل", "extra-15": "فهم المشروع والأسئلة التحليلية", "extra-16": "استيراد البيانات وجودتها", "extra-17": "Relationships وJoins وUnions", "extra-18": "Dimensions وMeasures", "extra-19": "Calculated Fields متقدمة", "extra-20": "LOD وTable Calculations", "extra-21": "اختيار Chart حسب البيانات", "extra-22": "Parameters وFilters وActions", "extra-23": "تصميم Dashboard احترافية", "extra-24": "اختبار الجودة والأداء", "extra-25": "النشر والتوثيق والتسليم", "universal-workflow": "قائمة خطوات المشروع", "section-31": "مشروع Sales Performance"};const titles=sections.map((sec,i)=>({sec,title:(SECTION_NAMES[sec.id]||sec.querySelector('h1,h2,h3')?.textContent||'محتوى Tableau').replace(/^\s*\d+[).،-]\s*/, '').replace(/\s+/g,' ').trim(),text:norm(sec.textContent)}));
-const linkWrap=$('sidebarLinks');titles.forEach(({sec,title})=>{const a=document.createElement('a');a.href='#'+sec.id;a.textContent=title;a.addEventListener('click',closeMenu);linkWrap.append(a)});
-const links=[...linkWrap.querySelectorAll('a')];const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));break}}},{rootMargin:'-90px 0px -65% 0px'});sections.forEach(s=>observer.observe(s));
+const SECTION_NAMES={"simple-learning": "دليل مبسط + العلاقات + أشهر الأخطاء", "sec-visual-locator": "دليل أدوات Tableau وأماكنها", "sec-flow": "خريطة العمل من البيانات إلى Dashboard", "sec-ui": "واجهة Tableau", "sec-chart": "إنشاء أول رسم بياني", "chart-decision-guide": "اختيار الرسم البياني المناسب", "sec-marks": "بطاقة Marks والتنسيق البصري", "sec-treemap": "Tree Map وBubbles", "sec-maps": "الخرائط الجغرافية", "sec-calc": "الحقول المحسوبة", "sec-dash": "إنشاء Dashboard", "sec-filters": "Filters وActions", "sec-format": "تنسيق الرسوم ولوحات التحكم", "sec-story": "إنشاء Story", "sec-publish": "حفظ ونشر Tableau", "sec-lab": "تطبيق عملي تفاعلي", "sec-quiz": "أسئلة المراجعة", "sec-summary": "ملخص المراجعة", "complete-guide": "دليل المشروع المتكامل", "extra-15": "فهم المشروع والأسئلة التحليلية", "extra-16": "استيراد البيانات وجودتها", "extra-17": "Relationships وJoins وUnions", "extra-18": "Dimensions وMeasures", "extra-19": "Calculated Fields متقدمة", "extra-20": "LOD وTable Calculations", "extra-21": "اختيار Chart حسب البيانات", "extra-22": "Parameters وFilters وActions", "extra-23": "تصميم Dashboard احترافية", "extra-24": "اختبار الجودة والأداء", "extra-25": "النشر والتوثيق والتسليم", "universal-workflow": "قائمة خطوات المشروع", "section-31": "مشروع Sales Performance"};
+const titles=sections.map((sec)=>({sec,title:(SECTION_NAMES[sec.id]||sec.querySelector('h1,h2,h3')?.textContent||'محتوى Tableau').replace(/^\s*\d+[).،-]\s*/, '').replace(/\s+/g,' ').trim(),text:norm(sec.textContent)}));
+const linkWrap=$('sidebarLinks');titles.forEach(({sec,title})=>{if(sec.id==='simple-learning')return;const a=document.createElement('a');a.href='#'+sec.id;a.textContent=title;a.addEventListener('click',closeMenu);linkWrap.append(a)});
+
+// Upgrade Find Tool with in-page highlights + Next/Prev match jumping + section quick-list
 const sr=$('readerSearch'),inp=$('readerSearchInput'),results=$('searchResults');
-$('searchToggle').addEventListener('click',()=>{sr.classList.toggle('open');if(sr.classList.contains('open'))inp.focus()});$('searchClear').addEventListener('click',()=>{inp.value='';results.replaceChildren();inp.focus()});
-function search(){const q=norm(inp.value);results.replaceChildren();if(!q)return;const matches=titles.filter(x=>norm(x.title).includes(q)||x.text.includes(q)).slice(0,40);if(!matches.length){results.textContent='مفيش نتائج مطابقة. جرّب كلمة تانية.';return}const meta=document.createElement('div');meta.textContent=`${matches.length} نتيجة${matches.length===40?' (أول 40)':''}`;meta.style.cssText='color:#65748a;font-size:12px;padding:5px';results.append(meta);for(const {sec,title} of matches){const a=document.createElement('a');a.href='#'+sec.id;a.textContent=title;a.addEventListener('click',()=>{sr.classList.remove('open');inp.blur()});results.append(a)}}
-inp.addEventListener('input',search);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();sr.classList.remove('open')}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sr.classList.add('open');inp.focus()}});
-let scale=Number(localStorage.getItem('tableauReaderScaleV2')||.9);if(!Number.isFinite(scale))scale=1;
-const apply=()=>{scale=Math.min(1.3,Math.max(.75,Math.round(scale*20)/20));document.documentElement.style.setProperty('--reader-scale',scale);$('fontValue').textContent=Math.round(scale*100)+'%';try{localStorage.setItem('tableauReaderScaleV2',String(scale))}catch(e){}};
-$('fontIncrease').addEventListener('click',()=>{scale+=.05;apply()});$('fontDecrease').addEventListener('click',()=>{scale-=.05;apply()});$('fontReset').addEventListener('click',()=>{scale=.9;apply()});apply();
+function searchSections(rawQuery){
+  const q=norm(rawQuery);
+  results.replaceChildren();
+  if(!q)return;
+  const matches=titles.filter(x=>norm(x.title).includes(q)||x.text.includes(q)).slice(0,25);
+  if(!matches.length){results.textContent='مفيش فصول مطابقة. جرّب كلمة تانية.';return;}
+  const meta=document.createElement('div');
+  meta.textContent=`${matches.length} فصل مطابق${matches.length===25?' (أول 25)':''}`;
+  meta.style.cssText='color:var(--hub-muted);font-size:12px;padding:5px';
+  results.append(meta);
+  for(const {sec,title} of matches){
+    const a=document.createElement('a');a.href='#'+sec.id;a.textContent='↳ '+title;
+    a.addEventListener('click',()=>{sr.classList.remove('open');inp.blur()});
+    results.append(a);
+  }
+}
+
+let tbFindCtrl=null;
+if(window.HubTheme&&typeof window.HubTheme.createFindController==='function'){
+  tbFindCtrl=window.HubTheme.createFindController({
+    root:$('readerMain'),
+    input:inp,
+    countEl:$('tbFindCount'),
+    prevBtn:$('tbFindPrev'),
+    nextBtn:$('tbFindNext'),
+    clearBtn:$('searchClear'),
+    onQueryChange:searchSections
+  });
+}else{
+  inp.addEventListener('input',()=>searchSections(inp.value));
+}
+
+$('searchToggle').addEventListener('click',()=>{
+  const willOpen=sr.classList.toggle('open');
+  if(willOpen){inp.focus()}else if(tbFindCtrl){tbFindCtrl.clear();results.replaceChildren()}
+});
+$('searchClear').addEventListener('click',()=>{
+  results.replaceChildren();
+  sr.classList.remove('open');
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeMenu();if(sr.classList.contains('open')){sr.classList.remove('open');if(tbFindCtrl)tbFindCtrl.clear();results.replaceChildren()}}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sr.classList.add('open');inp.focus()}
+});
+
+// Expand All / Collapse All sidebar lesson groups
+$('tbExpandAll')?.addEventListener('click',()=>{
+  document.querySelectorAll('#sidebarLinks details.nav-group').forEach(g=>{
+    g.open=true;g.querySelector('.nav-group-arrow')?.setAttribute('aria-expanded','true');
+  });
+});
+$('tbCollapseAll')?.addEventListener('click',()=>{
+  document.querySelectorAll('#sidebarLinks details.nav-group').forEach(g=>{
+    g.open=false;g.querySelector('.nav-group-arrow')?.setAttribute('aria-expanded','false');
+  });
+});
+
+// Deterministic Scroll Headline Indicator + Sidebar Scrollspy
+if(window.HubTheme&&typeof window.HubTheme.initScrollSpy==='function'){
+  window.HubTheme.initScrollSpy({
+    sections:sections,
+    getLinks:()=>linkWrap.querySelectorAll('a:not(.nav-group-title)'),
+    headlineEl:$('tableauHeadlineText'),
+    pctEl:$('tableauHeadlinePct'),
+    progressEl:$('tableauProgressFill'),
+    sidebarScrollEl:linkWrap,
+    offset:140,
+    getTitle:sec=>SECTION_NAMES[sec.id]||(sec.querySelector('h1,h2,h3')?.textContent||sec.id).replace(/\s+/g,' ').trim(),
+    onSectionChange:(activeId)=>{const sel=$('mobileSectionSelect');if(sel)sel.value=activeId;}
+  });
+}
 })();
-</script><script>(function(){const b=document.getElementById('hubLangToggle');let mode=localStorage.getItem('peterHubLanguage')||'ar';const apply=()=>{document.body.classList.toggle('hub-english-mode',mode==='en');document.body.classList.toggle('hub-arabic-mode',mode!=='en');b.textContent=mode==='ar'?'English':'العربية';document.documentElement.lang=mode;document.documentElement.dir=mode==='en'?'ltr':'rtl';document.body.style.direction=mode==='en'?'ltr':'rtl';b.setAttribute('aria-label',mode==='ar'?'Switch to English':'التبديل إلى العربية');};b.addEventListener('click',()=>{mode=mode==='ar'?'en':'ar';localStorage.setItem('peterHubLanguage',mode);apply()});apply()})();</script><script id="reader-ux-v2-script">(()=>{const settings=document.getElementById('readerSettings'),btn=document.getElementById('settingsToggle'),sel=document.getElementById('mobileSectionSelect');if(btn&&settings){btn.addEventListener('click',e=>{e.stopPropagation();const open=settings.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!settings.contains(e.target)&&e.target!==btn){settings.classList.remove('open');btn.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){settings.classList.remove('open');btn.setAttribute('aria-expanded','false')}})}if(sel){document.querySelectorAll('#readerMain section[id]').forEach((section,i)=>{const title=(section.querySelector('h1,h2,h3')?.textContent||'القسم '+(i+1)).replace(/\s+/g,' ').trim();const opt=document.createElement('option');opt.value=section.id;opt.textContent=(i+1)+'. '+title.slice(0,75);sel.appendChild(opt)});sel.addEventListener('change',()=>{if(sel.value){document.getElementById(sel.value)?.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+sel.value)}});const obs=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){sel.value=entry.target.id;break}}},{rootMargin:'-100px 0px -70% 0px'});document.querySelectorAll('#readerMain section[id]').forEach(s=>obs.observe(s))}})();</script>
+</script><script>(function(){const b=document.getElementById('hubLangToggle'),b2=document.getElementById('settingsLangToggle');let mode=localStorage.getItem('peterHubLanguage')||'ar';const apply=()=>{document.body.classList.toggle('hub-english-mode',mode==='en');document.body.classList.toggle('hub-arabic-mode',mode!=='en');document.documentElement.lang=mode;document.documentElement.dir=mode==='en'?'ltr':'rtl';document.body.style.direction=mode==='en'?'ltr':'rtl';if(window.HubTheme){window.HubTheme.setLanguage(mode);}};const toggle=()=>{mode=mode==='ar'?'en':'ar';apply()};b?.addEventListener('click',toggle);b2?.addEventListener('click',toggle);apply()})();</script><script id="reader-ux-v2-script">(()=>{const settings=document.getElementById('readerSettings'),btn=document.getElementById('settingsToggle'),sel=document.getElementById('mobileSectionSelect');if(btn&&settings){btn.addEventListener('click',e=>{e.stopPropagation();const open=settings.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!settings.contains(e.target)&&e.target!==btn){settings.classList.remove('open');btn.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){settings.classList.remove('open');btn.setAttribute('aria-expanded','false')}})}if(sel){document.querySelectorAll('#readerMain section[id]').forEach((section,i)=>{const title=(section.querySelector('h1,h2,h3')?.textContent||'القسم '+(i+1)).replace(/\s+/g,' ').trim();const opt=document.createElement('option');opt.value=section.id;opt.textContent=(i+1)+'. '+title.slice(0,75);sel.appendChild(opt)});sel.addEventListener('change',()=>{if(sel.value){document.getElementById(sel.value)?.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+sel.value)}})}})();</script>
 <style id="safe-nav-grouping">
 /* Navigation-only grouping. All illustration and chart markup remains untouched. */
 .sidebar-links details.nav-group{margin:8px 0;border:1px solid #dce6f2;border-radius:12px;background:#fff;overflow:hidden}
@@ -2032,11 +2105,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 .sidebar-empty{padding:12px;color:#64748b;font-size:13px}
 .reader-sidebar details.nav-group>summary{user-select:none;cursor:pointer}
 .reader-sidebar details.nav-group>summary:focus-visible{outline:2px solid #2475b8;outline-offset:-2px}
+.reader-sidebar .sidebar-header button{display:inline-flex!important}
+.reader-topbar #menuToggle{display:inline-flex!important}
 @media(min-width:1200px){
  body.sidebar-collapsed .reader-sidebar{transform:translateX(-105%)!important;visibility:hidden}
  body.sidebar-collapsed .reader-main{margin-left:auto!important}
- .reader-sidebar .sidebar-header button{display:inline-flex!important}
- .reader-topbar #menuToggle{display:inline-flex!important}
 }
 @media(max-width:1199px){.reader-settings{top:65px!important}}
 </style>
